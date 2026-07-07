@@ -19,11 +19,16 @@ export function inspectMarkdown(markdown: string): GuardVerdict {
     reasons.push("YAML front matter");
   }
 
-  // Raw HTML blocks/inline tags (comments included). Autolinks like
-  // <https://…> and <mail@host> are commonmark, not HTML — excluded.
+  // Raw HTML blocks/inline tags (comments included). Excluded from the
+  // check: commonmark autolinks (<https://…>, <mail@host>) and <br> tags —
+  // Milkdown's own serializer emits <br /> for empty paragraphs, and it
+  // round-trips them back losslessly. The guard must accept everything our
+  // own saves produce, or KunKad locks users out of their own files.
   const html = /<\/?[a-zA-Z][^>\n]*>|<!--/;
-  const noAutolinks = markdown.replace(/<(https?:[^>\s]+|[^>\s]+@[^>\s]+)>/g, "");
-  if (html.test(noAutolinks)) {
+  const scrubbed = markdown
+    .replace(/<(https?:[^>\s]+|[^>\s]+@[^>\s]+)>/g, "")
+    .replace(/<br\s*\/?>/gi, "");
+  if (html.test(scrubbed)) {
     reasons.push("raw HTML");
   }
 

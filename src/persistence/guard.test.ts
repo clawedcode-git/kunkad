@@ -27,6 +27,17 @@ describe("content-preservation guard", () => {
     expect(inspectMarkdown("See <https://example.com> or <mail@example.com>.\n").readOnly).toBe(false);
   });
 
+  it("REGRESSION: accepts KunKad's own serializer output — <br /> for empty paragraphs", () => {
+    // Verbatim content of a file KunKad wrote, then locked itself out of
+    // (2026-07-07): Milkdown emits <br /> to preserve blank paragraphs.
+    const ownOutput =
+      "gffhfrtrUntitled\n\nStart writing something beautiful...\n\n<br />\n\n<br />\n\nJhjhjhkhkhjhjhjhjhj\n\n<br />\n\nKkjkj";
+    expect(inspectMarkdown(ownOutput).readOnly).toBe(false);
+    // All <br> spellings round-trip; other tags still flag.
+    expect(inspectMarkdown("a\n\n<br>\n\n<BR/>\n\nb").readOnly).toBe(false);
+    expect(inspectMarkdown("a\n\n<div>x</div>\n").readOnly).toBe(true);
+  });
+
   it("flags footnotes and wiki-links", () => {
     expect(inspectMarkdown("A claim.[^1]\n\n[^1]: source\n").reasons).toContain("footnotes");
     expect(inspectMarkdown("Related: [[other-note]]\n").reasons).toContain("wiki-links");
