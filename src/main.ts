@@ -1,80 +1,243 @@
+import { open as openDialog } from "@tauri-apps/plugin-dialog";
+import type { Editor } from "@milkdown/kit/core";
+import { NoticeArea } from "./chrome/notice";
 import { createEditor } from "./editor/setup";
 import { FeelEngine } from "./feel-engine/engine";
 import { LatencyHarness, tenKWordDoc } from "./instrumentation/latency";
+import { Sidebar } from "./library/sidebar";
+import { Autosaver } from "./persistence/autosave";
+import { bannerText, inspectMarkdown } from "./persistence/guard";
+import { store, type FileEntry } from "./persistence/store";
 import "./styles/tokens.css";
 
-const SPIKE_DOC = `# KunKad
+/*
+ * Boot flow (design doc):
+ *
+ *   load_config ──▶ folder set? ──no──▶ first-run scene ──▶ choose folder
+ *        │              │yes                                     │
+ *        │              ▼                                        ▼
+ *        │         open last doc (or newest, or ⌘N a fresh untitled)
+ *        │              │
+ *        ▼              ▼
+ *   feel engine    editor + autosave (debounce 1s, flush on blur)
+ *                       │
+ *          focus: buffer clean & disk newer → reload
+ *          save conflict → .conflict.md sidecar + quiet notice
+ */
 
-Type. That's the whole spike.
+const app = {
+  engine: null as FeelEngine | null,
+  editor: null as Editor | null,
+  folder: null as string | null,
+  current: null as FileEntry | null,
+  readOnly: false,
+  editorRoot: null as unknown as HTMLElement,
+  strip: null as unknown as HTMLElement,
+  stripStatus: null as unknown as HTMLElement,
+  banner: null as unknown as HTMLElement,
+  sidebar: null as unknown as Sidebar,
+  notices: null as unknown as NoticeArea,
+  harness: null as unknown as LatencyHarness,
+  saver: null as unknown as Autosaver,
+};
 
-The gate: keydown to sound in under twenty milliseconds, keydown to paint inside one frame — measured here, honestly, before anything else gets built. Toggle the numbers with **⌘⇧L**, load the ten-thousand-word document with **⌘⇧D**, silence the machine with **⌘⇧M**.
+function renderStrip(): void {
+  const words = (app.editorRoot.textContent ?? "").trim().split(/\s+/).filter(Boolean).length;
+  const name = app.current?.name ?? "no file";
+  const sound = app.engine
+    ? app.engine.muted
+      ? "♪ muted"
+      : `♪ ${app.engine.packName}`
+    : "♪ failed — typing silently";
+  const ro = app.readOnly ? " · read-only" : "";
+  app.stripStatus.textContent = `${name}${ro} · ${words} words · ${sound}`;
+}
 
-Write five hundred real words and answer the only question that matters: does the fantasy survive contact with WebKit?
-`;
+function showBanner(text: string | null): void {
+  app.banner.textContent = text ?? "";
+  app.banner.classList.toggle("visible", text !== null);
+}
+
+async function refreshSidebar(): Promise<void> {
+  if (!app.folder) return;
+  app.sidebar.render(await store.listFolder(app.folder));
+  app.sidebar.setActive(app.current?.path ?? null);
+}
+
+async function mountEditor(markdown: string): Promise<void> {
+  app.editor?.destroy();
+  app.editorRoot.replaceChildren();
+  const verdict = inspectMarkdown(markdown);
+  app.readOnly = verdict.readOnly;
+  showBanner(verdict.readOnly ? bannerText(verdict) : null);
+  app.editor = await createEditor(app.editorRoot, markdown, {
+    readOnly: verdict.readOnly,
+    onMarkdownChange: (md) => {
+      if (!app.readOnly) app.saver.changed(md);
+      renderStrip();
+    },
+  });
+  (app.editorRoot.querySelector(".ProseMirror") as HTMLElement | null)?.focus();
+}
+
+async function openFile(entry: FileEntry): Promise<void> {
+  await app.saver.flush(); // never lose the previous file's tail
+  const doc = await store.loadDoc(entry.path);
+  app.current = entry;
+  app.saver.open(entry.path, doc.mtime_ms);
+  if (inspectMarkdown(doc.content).readOnly) {
+    // Read-only docs never autosave — detach the saver from the file.
+    app.saver.open("", doc.mtime_ms);
+  }
+  await mountEditor(doc.content);
+  app.sidebar.setActive(entry.path);
+  renderStrip();
+  await store.saveConfig({ folder: app.folder, last_doc: entry.path });
+}
+
+async function newFile(): Promise<void> {
+  if (!app.folder) return;
+  await app.saver.flush();
+  const entry = await store.createDoc(app.folder);
+  await refreshSidebar();
+  await openFile(entry);
+}
+
+/** Reload-on-focus, clean buffer only (design doc): dirty never reloads. */
+async function maybeReloadFromDisk(): Promise<void> {
+  if (!app.current || app.saver.dirty || app.readOnly) return;
+  const diskMtime = await store.statMtime(app.current.path);
+  const known = app.saver.knownMtimeMs;
+  if (diskMtime !== null && known !== null && diskMtime - known > 1) {
+    const doc = await store.loadDoc(app.current.path);
+    app.saver.adoptDiskState(doc.mtime_ms);
+    await mountEditor(doc.content);
+    renderStrip();
+  }
+}
+
+/** First-run scene: the app opens as itself, never a bare dialog on grey. */
+function firstRunScene(): Promise<string> {
+  return new Promise((resolve) => {
+    const scene = document.createElement("div");
+    scene.id = "first-run";
+    const line = document.createElement("p");
+    line.textContent = "Choose where your writing lives";
+    const action = document.createElement("button");
+    action.textContent = "Choose folder";
+    action.addEventListener("click", async () => {
+      const picked = await openDialog({ directory: true, title: "Choose your writing folder" });
+      if (typeof picked === "string") {
+        scene.remove();
+        resolve(picked);
+      }
+    });
+    scene.append(line, action);
+    document.body.appendChild(scene);
+    action.focus();
+  });
+}
 
 async function boot(): Promise<void> {
-  const editorRoot = document.getElementById("editor")!;
-  const strip = document.getElementById("strip")!;
-  const harness = new LatencyHarness(document.body);
+  app.editorRoot = document.getElementById("editor")!;
+  app.strip = document.getElementById("strip")!;
+  app.stripStatus = document.createElement("span");
+  app.strip.appendChild(app.stripStatus);
+  app.banner = document.getElementById("banner")!;
+  app.harness = new LatencyHarness(document.body);
+  app.notices = new NoticeArea(app.strip);
+  app.sidebar = new Sidebar(document.body, (entry) => void openFile(entry));
+  app.saver = new Autosaver(
+    (path, content, expected) => store.saveDoc(path, content, expected),
+    1000,
+    () => void refreshSidebar(),
+    (sidecar) => {
+      const name = sidecar.split("/").pop();
+      app.notices.show(`Edited elsewhere — saved a copy as ${name}`);
+      void refreshSidebar();
+    },
+    (err) => app.notices.show(`Save failed: ${err}`),
+  );
 
-  // Sound engine: the soul loads first. A missing/broken pack must never
-  // brick the editor — degrade to silence with a visible notice.
-  let engine: FeelEngine | null = null;
+  // The soul loads first; a broken pack degrades to silence with a notice.
   try {
-    engine = await FeelEngine.load("/soundpacks/olympia");
-    engine.onKeystroke = harness.recordKeystroke;
+    app.engine = await FeelEngine.load("/soundpacks/olympia");
+    app.engine.onKeystroke = app.harness.recordKeystroke;
   } catch (err) {
     console.error("soundpack failed to load", err);
+    app.notices.show("Soundpack failed to load — typing silently");
   }
 
-  let editor = await createEditor(editorRoot, SPIKE_DOC);
+  // Folder: from config, or the first-run scene.
+  const config = await store.loadConfig();
+  app.folder = config.folder;
+  if (!app.folder) {
+    app.folder = await firstRunScene();
+    await store.saveConfig({ folder: app.folder, last_doc: null });
+  }
 
-  const renderStrip = () => {
-    const words = (editorRoot.textContent ?? "").trim().split(/\s+/).filter(Boolean).length;
-    const sound = engine ? (engine.muted ? "♪ muted" : `♪ ${engine.packName}`) : "♪ failed — typing silently";
-    strip.textContent = `${words} words · ${sound}`;
-  };
+  // Document: last one, else newest in folder, else a fresh untitled.
+  const entries = await store.listFolder(app.folder);
+  const last = entries.find((e) => e.path === config.last_doc) ?? entries[0];
+  if (last) {
+    await openFile(last);
+  } else {
+    const entry = await store.createDoc(app.folder);
+    await openFile(entry);
+  }
+  await refreshSidebar();
 
-  // Feel-engine adapter: capture-phase keydown on the editor root. The
-  // policy inside the engine decides what actually sounds.
-  editorRoot.addEventListener(
+  // Feel-engine adapter: capture-phase keydown on the editor root.
+  app.editorRoot.addEventListener(
     "keydown",
     (e: KeyboardEvent) => {
-      engine?.resume(); // AudioContexts start suspended until a user gesture
-      engine?.handleKeydown(e);
+      app.engine?.resume();
+      if (!app.readOnly) app.engine?.handleKeydown(e);
     },
     { capture: true },
   );
-  editorRoot.addEventListener("keyup", renderStrip);
 
-  // Spike shortcuts (not the final keyboard map — see DESIGN.md for that).
+  // Persistence discipline: flush on blur; reload on focus if clean.
+  window.addEventListener("blur", () => void app.saver.flush());
+  window.addEventListener("focus", () => void maybeReloadFromDisk());
+
+  // Keyboard map (DESIGN.md) + spike debug chords.
   window.addEventListener("keydown", async (e: KeyboardEvent) => {
-    if (!(e.metaKey && e.shiftKey)) return;
+    if (!e.metaKey) return;
+    if (e.code === "Backslash" && !e.shiftKey) {
+      app.sidebar.toggle();
+      e.preventDefault();
+      return;
+    }
+    if (e.code === "KeyN" && !e.shiftKey) {
+      await newFile();
+      e.preventDefault();
+      return;
+    }
+    if (!e.shiftKey) return;
     switch (e.code) {
-      case "KeyM": // mute toggle
-        if (engine) engine.muted = !engine.muted;
+      case "KeyM":
+        if (app.engine) app.engine.muted = !app.engine.muted;
         renderStrip();
         e.preventDefault();
         break;
-      case "KeyL": // latency overlay
-        harness.toggle();
+      case "KeyL":
+        app.harness.toggle();
         e.preventDefault();
         break;
-      case "KeyD": {
-        // 10k-word document — the big-doc half of the gate.
-        editor.destroy();
-        editorRoot.replaceChildren();
-        editor = await createEditor(editorRoot, tenKWordDoc());
+      case "KeyD":
+        // 10k-word gate doc — debug only, detached from autosave.
+        await app.saver.flush();
+        app.current = null;
+        app.saver.open("", 0);
+        await mountEditor(tenKWordDoc());
         renderStrip();
         e.preventDefault();
         break;
-      }
     }
   });
 
   renderStrip();
-  // Put the caret on the page immediately: launch → typing, nothing between.
-  (editorRoot.querySelector(".ProseMirror") as HTMLElement | null)?.focus();
 }
 
 boot().catch((err) => {
