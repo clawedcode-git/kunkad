@@ -1,4 +1,5 @@
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
+import { listen } from "@tauri-apps/api/event";
 import { editorViewCtx, type Editor } from "@milkdown/kit/core";
 import { ChromeFade } from "./chrome/fade";
 import { NoticeArea } from "./chrome/notice";
@@ -143,6 +144,18 @@ async function saveNow(): Promise<void> {
   app.notices.show("Saved");
 }
 
+/** ⌘\: toggle the folder sidebar. */
+function toggleSidebar(): void {
+  app.sidebar.toggle();
+}
+
+/** ⌘D: toggle focus mode; survives file switches. */
+function toggleFocus(): void {
+  app.focusMode = !app.focusMode;
+  applyFocusMode();
+  renderStrip();
+}
+
 /** Reload-on-focus, clean buffer only (design doc): dirty never reloads. */
 async function maybeReloadFromDisk(): Promise<void> {
   if (!app.current || app.saver.dirty || app.readOnly) return;
@@ -257,37 +270,32 @@ async function boot(): Promise<void> {
   window.addEventListener("blur", () => void app.saver.flush());
   window.addEventListener("focus", () => void maybeReloadFromDisk());
 
-  // Keyboard map (DESIGN.md) + spike debug chords.
+  // File/View actions live in the native menu (File > New/Open/Save,
+  // View > sidebar/focus). The menu owns their accelerators — routing the
+  // emitted event here keeps one code path for menu clicks and shortcuts.
+  await listen<string>("menu", (event) => {
+    switch (event.payload) {
+      case "new":
+        void newFile();
+        break;
+      case "open":
+        void openViaDialog();
+        break;
+      case "save":
+        void saveNow();
+        break;
+      case "toggle_sidebar":
+        toggleSidebar();
+        break;
+      case "toggle_focus":
+        toggleFocus();
+        break;
+    }
+  });
+
+  // Remaining debug chords not surfaced in the menu (⌘⇧…).
   window.addEventListener("keydown", async (e: KeyboardEvent) => {
-    if (!e.metaKey) return;
-    if (e.code === "Backslash" && !e.shiftKey) {
-      app.sidebar.toggle();
-      e.preventDefault();
-      return;
-    }
-    if (e.code === "KeyN" && !e.shiftKey) {
-      await newFile();
-      e.preventDefault();
-      return;
-    }
-    if (e.code === "KeyD" && !e.shiftKey) {
-      app.focusMode = !app.focusMode;
-      applyFocusMode();
-      renderStrip();
-      e.preventDefault();
-      return;
-    }
-    if (e.code === "KeyO" && !e.shiftKey) {
-      await openViaDialog();
-      e.preventDefault();
-      return;
-    }
-    if (e.code === "KeyS" && !e.shiftKey) {
-      await saveNow();
-      e.preventDefault();
-      return;
-    }
-    if (!e.shiftKey) return;
+    if (!e.metaKey || !e.shiftKey) return;
     if (e.code === "ArrowUp" || e.code === "ArrowDown") {
       // ⌘⇧↑ / ⌘⇧↓: master volume in 10% steps, persisted.
       if (app.engine) {

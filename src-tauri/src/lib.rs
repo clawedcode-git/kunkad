@@ -1,4 +1,5 @@
 mod chrome;
+mod menu;
 mod persistence;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -6,6 +7,10 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
+        .setup(|app| {
+            menu::build(app.handle())?;
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             persistence::load_config,
             persistence::save_config,
