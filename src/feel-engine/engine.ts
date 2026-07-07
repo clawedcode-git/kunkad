@@ -21,6 +21,7 @@ export interface KeystrokeTiming {
  */
 export class FeelEngine {
   muted = false;
+  private volumeLevel = 1;
 
   private constructor(
     private player: SpritePlayer,
@@ -39,6 +40,16 @@ export class FeelEngine {
 
   async resume(): Promise<void> {
     await this.player.resume();
+  }
+
+  /** Master volume 0..1, clamped. */
+  get volume(): number {
+    return this.volumeLevel;
+  }
+
+  set volume(v: number) {
+    this.volumeLevel = Math.max(0, Math.min(1, v));
+    this.player.volume = this.volumeLevel;
   }
 
   /** Feed a raw keydown; the policy decides whether it makes a sound. */

@@ -1,6 +1,36 @@
 /* KunKad design tokens — canonical source: DESIGN.md (repo root).
    Page speaks serif, chrome speaks mono, one ribbon-red accent (caret only). */
 
+/* Bundled typefaces (SIL OFL — see public/fonts/OFL-NOTICE.txt). */
+@font-face {
+  font-family: "Literata";
+  src: url("/fonts/Literata-Variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("/fonts/Literata-Italic-Variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --paper: #faf9f5;
   --ink: #1b1a17;
@@ -77,7 +107,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   #editor .milkdown .ProseMirror :is(p, h1, h2, h3, h4, h5, h6, li, pre, blockquote),
-  #sidebar {
+  #sidebar,
+  #strip {
     transition: none;
   }
 }
@@ -118,6 +149,13 @@ body {
   -webkit-user-select: none;
   display: flex;
   gap: 14px;
+  transition: opacity 200ms ease-out;
+}
+
+/* The disappearing chrome: typing melts it away, mouse motion recalls it. */
+body.chrome-hidden #strip {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Sidebar: 232px overlay — never reflows the page. Plain text list. */

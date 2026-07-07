@@ -7,10 +7,15 @@ import type { PlayDecision, SampleRef } from "./types";
  * the small output buffer.
  */
 export class SpritePlayer {
+  private master: GainNode;
+
   private constructor(
     private ctx: AudioContext,
     private buffer: AudioBuffer,
-  ) {}
+  ) {
+    this.master = ctx.createGain();
+    this.master.connect(ctx.destination);
+  }
 
   static async load(spriteUrl: string): Promise<SpritePlayer> {
     const ctx = new AudioContext({ latencyHint: "interactive" });
@@ -19,6 +24,12 @@ export class SpritePlayer {
     const bytes = await res.arrayBuffer();
     const buffer = await ctx.decodeAudioData(bytes);
     return new SpritePlayer(ctx, buffer);
+  }
+
+  /** Master volume 0..1 (step 4: volume control). */
+  set volume(v: number) {
+    // setTargetAtTime avoids zipper clicks on rapid adjustment.
+    this.master.gain.setTargetAtTime(Math.max(0, Math.min(1, v)), this.ctx.currentTime, 0.01);
   }
 
   /** Browsers start AudioContexts suspended; resume on first user gesture. */
@@ -43,7 +54,7 @@ export class SpritePlayer {
     source.playbackRate.value = rate;
     const gain = this.ctx.createGain();
     gain.gain.value = gainValue;
-    source.connect(gain).connect(this.ctx.destination);
+    source.connect(gain).connect(this.master);
     source.start(0, sample.offsetMs / 1000, sample.durationMs / 1000);
   }
 

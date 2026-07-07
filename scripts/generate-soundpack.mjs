@@ -99,23 +99,30 @@ function wav(samples) {
   return Buffer.concat([header, data]);
 }
 
-// Mechvibes "single" config: char variants aliased across common letter
-// scancodes (Mechvibes kbd codes: 16-25 = qwertyuiop row etc.), specials on
-// their canonical codes (14 backspace, 28 enter, 57 space).
+// Mechvibes "single" config: char variants aliased across the full main
+// block of kbd scancodes — letters, digits, punctuation, tab — so every
+// text-producing key has a voice (step 4: per-key mapping completeness).
+// Specials keep their canonical codes (14 backspace, 28 enter, 57 space).
 const def = (name) => [offsets[name].offsetMs, offsets[name].durationMs];
+const CHAR_CODES = [
+  // digits row: 1..0 - =
+  2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,
+  // tab + qwerty row + [ ] \
+  15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 43,
+  // home row + ; ' `
+  30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41,
+  // bottom row + , . /
+  44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+];
 const defines = {
-  16: def("char1"), 17: def("char2"), 18: def("char3"), 19: def("char4"),
-  20: def("char1"), 21: def("char2"), 22: def("char3"), 23: def("char4"),
-  24: def("char1"), 25: def("char2"),
-  30: def("char3"), 31: def("char4"), 32: def("char1"), 33: def("char2"),
-  34: def("char3"), 35: def("char4"), 36: def("char1"), 37: def("char2"), 38: def("char3"),
-  44: def("char4"), 45: def("char1"), 46: def("char2"), 47: def("char3"),
-  48: def("char4"), 49: def("char1"), 50: def("char2"),
   14: def("backspace"),
   28: def("return"),
   57: def("space"),
   kunkad_ding: def("ding"),
 };
+CHAR_CODES.forEach((code, i) => {
+  defines[code] = def(`char${(i % 4) + 1}`);
+});
 
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(join(OUT_DIR, "sprite.wav"), wav(sprite));

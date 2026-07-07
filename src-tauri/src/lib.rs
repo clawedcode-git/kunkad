@@ -1,3 +1,4 @@
+mod chrome;
 mod persistence;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -13,6 +14,7 @@ pub fn run() {
             persistence::cmd_save_doc,
             persistence::cmd_create_doc,
             persistence::cmd_stat_mtime,
+            chrome::set_traffic_lights_visible,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

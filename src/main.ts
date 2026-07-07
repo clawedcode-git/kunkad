@@ -1,5 +1,6 @@
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
 import { editorViewCtx, type Editor } from "@milkdown/kit/core";
+import { ChromeFade } from "./chrome/fade";
 import { NoticeArea } from "./chrome/notice";
 import { focusKey } from "./editor/focus-plugin";
 import { createEditor } from "./editor/setup";
@@ -41,6 +42,7 @@ const app = {
   notices: null as unknown as NoticeArea,
   harness: null as unknown as LatencyHarness,
   saver: null as unknown as Autosaver,
+  chrome: null as unknown as ChromeFade,
 };
 
 function renderStrip(): void {
@@ -185,6 +187,8 @@ async function boot(): Promise<void> {
   app.harness = new LatencyHarness(document.body);
   app.notices = new NoticeArea(app.strip);
   app.sidebar = new Sidebar(document.body, (entry) => void openFile(entry));
+  app.chrome = new ChromeFade(app.sidebar.el);
+  app.notices.onReveal = () => app.chrome.show();
   app.saver = new Autosaver(
     (path, content, expected) => store.saveDoc(path, content, expected),
     1000,
@@ -201,6 +205,7 @@ async function boot(): Promise<void> {
   try {
     app.engine = await FeelEngine.load("/soundpacks/olympia");
     app.engine.onKeystroke = app.harness.recordKeystroke;
+    app.engine.volume = Number(localStorage.getItem("kk-volume") ?? "1");
   } catch (err) {
     console.error("soundpack failed to load", err);
     app.notices.show("Soundpack failed to load — typing silently");
@@ -242,6 +247,8 @@ async function boot(): Promise<void> {
     (e: KeyboardEvent) => {
       app.engine?.resume();
       if (!app.readOnly) app.engine?.handleKeydown(e);
+      // Typing melts the chrome away; command chords don't count as typing.
+      if (!e.metaKey && !e.ctrlKey) app.chrome.hide();
     },
     { capture: true },
   );
@@ -281,6 +288,16 @@ async function boot(): Promise<void> {
       return;
     }
     if (!e.shiftKey) return;
+    if (e.code === "ArrowUp" || e.code === "ArrowDown") {
+      // ⌘⇧↑ / ⌘⇧↓: master volume in 10% steps, persisted.
+      if (app.engine) {
+        app.engine.volume += e.code === "ArrowUp" ? 0.1 : -0.1;
+        localStorage.setItem("kk-volume", String(app.engine.volume));
+        app.notices.show(`♪ volume ${Math.round(app.engine.volume * 100)}%`);
+      }
+      e.preventDefault();
+      return;
+    }
     switch (e.code) {
       case "KeyM":
         if (app.engine) app.engine.muted = !app.engine.muted;
