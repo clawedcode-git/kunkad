@@ -1,6 +1,7 @@
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
-import type { Editor } from "@milkdown/kit/core";
+import { editorViewCtx, type Editor } from "@milkdown/kit/core";
 import { NoticeArea } from "./chrome/notice";
+import { focusKey } from "./editor/focus-plugin";
 import { createEditor } from "./editor/setup";
 import { FeelEngine } from "./feel-engine/engine";
 import { LatencyHarness, tenKWordDoc } from "./instrumentation/latency";
@@ -31,6 +32,7 @@ const app = {
   folder: null as string | null,
   current: null as FileEntry | null,
   readOnly: false,
+  focusMode: false,
   editorRoot: null as unknown as HTMLElement,
   strip: null as unknown as HTMLElement,
   stripStatus: null as unknown as HTMLElement,
@@ -50,7 +52,8 @@ function renderStrip(): void {
       : `♪ ${app.engine.packName}`
     : "♪ failed — typing silently";
   const ro = app.readOnly ? " · read-only" : "";
-  app.stripStatus.textContent = `${name}${ro} · ${words} words · ${sound}`;
+  const focus = app.focusMode ? " · focus ●" : "";
+  app.stripStatus.textContent = `${name}${ro} · ${words} words${focus} · ${sound}`;
 }
 
 function showBanner(text: string | null): void {
@@ -64,6 +67,14 @@ async function refreshSidebar(): Promise<void> {
   app.sidebar.setActive(app.current?.path ?? null);
 }
 
+function applyFocusMode(): void {
+  app.editorRoot.classList.toggle("focus-mode", app.focusMode);
+  app.editor?.action((ctx) => {
+    const view = ctx.get(editorViewCtx);
+    view.dispatch(view.state.tr.setMeta(focusKey, app.focusMode));
+  });
+}
+
 async function mountEditor(markdown: string): Promise<void> {
   app.editor?.destroy();
   app.editorRoot.replaceChildren();
@@ -72,11 +83,13 @@ async function mountEditor(markdown: string): Promise<void> {
   showBanner(verdict.readOnly ? bannerText(verdict) : null);
   app.editor = await createEditor(app.editorRoot, markdown, {
     readOnly: verdict.readOnly,
+    scroller: app.editorRoot,
     onMarkdownChange: (md) => {
       if (!app.readOnly) app.saver.changed(md);
       renderStrip();
     },
   });
+  if (app.focusMode) applyFocusMode(); // focus mode survives file switches
   (app.editorRoot.querySelector(".ProseMirror") as HTMLElement | null)?.focus();
 }
 
@@ -211,6 +224,13 @@ async function boot(): Promise<void> {
     }
     if (e.code === "KeyN" && !e.shiftKey) {
       await newFile();
+      e.preventDefault();
+      return;
+    }
+    if (e.code === "KeyD" && !e.shiftKey) {
+      app.focusMode = !app.focusMode;
+      applyFocusMode();
+      renderStrip();
       e.preventDefault();
       return;
     }

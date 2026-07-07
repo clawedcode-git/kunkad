@@ -61,6 +61,27 @@ body {
   outline: none;
 }
 
+/* Focus mode: dim everything except the active unit (.kk-active, set by
+   the focus plugin). The 200ms ease is "the room going quiet". */
+#editor .milkdown .ProseMirror :is(p, h1, h2, h3, h4, h5, h6, li, pre, blockquote) {
+  transition: opacity 200ms ease;
+}
+#editor.focus-mode
+  .milkdown
+  .ProseMirror
+  :is(p, h1, h2, h3, h4, h5, h6, li, pre, blockquote):not(.kk-active):not(
+    :has(.kk-active)
+  ):not(.kk-active *) {
+  opacity: 0.32;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #editor .milkdown .ProseMirror :is(p, h1, h2, h3, h4, h5, h6, li, pre, blockquote),
+  #sidebar {
+    transition: none;
+  }
+}
+
 #editor .milkdown p {
   margin-bottom: 0.85em;
 }
