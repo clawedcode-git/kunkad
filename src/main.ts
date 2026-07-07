@@ -116,6 +116,31 @@ async function newFile(): Promise<void> {
   await openFile(entry);
 }
 
+/** ⌘O: open any .md on disk, inside or outside the library folder. */
+async function openViaDialog(): Promise<void> {
+  const picked = await openDialog({
+    title: "Open markdown file",
+    filters: [{ name: "Markdown", extensions: ["md", "markdown"] }],
+  });
+  if (typeof picked !== "string") return;
+  const mtime = (await store.statMtime(picked)) ?? Date.now();
+  await openFile({
+    name: picked.split("/").pop() ?? picked,
+    path: picked,
+    modified_ms: mtime,
+  });
+}
+
+/** ⌘S: flush the pending autosave now. Explicit saves get a quiet ack. */
+async function saveNow(): Promise<void> {
+  if (app.readOnly) {
+    app.notices.show("Read-only — nothing to save");
+    return;
+  }
+  await app.saver.flush();
+  app.notices.show("Saved");
+}
+
 /** Reload-on-focus, clean buffer only (design doc): dirty never reloads. */
 async function maybeReloadFromDisk(): Promise<void> {
   if (!app.current || app.saver.dirty || app.readOnly) return;
@@ -189,11 +214,22 @@ async function boot(): Promise<void> {
     await store.saveConfig({ folder: app.folder, last_doc: null });
   }
 
-  // Document: last one, else newest in folder, else a fresh untitled.
+  // Document: last one (wherever it lives), else newest in folder, else a
+  // fresh untitled.
   const entries = await store.listFolder(app.folder);
-  const last = entries.find((e) => e.path === config.last_doc) ?? entries[0];
-  if (last) {
-    await openFile(last);
+  let last = entries.find((e) => e.path === config.last_doc);
+  if (!last && config.last_doc) {
+    const mtime = await store.statMtime(config.last_doc);
+    if (mtime !== null) {
+      last = {
+        name: config.last_doc.split("/").pop() ?? config.last_doc,
+        path: config.last_doc,
+        modified_ms: mtime,
+      };
+    }
+  }
+  if (last ?? entries[0]) {
+    await openFile(last ?? entries[0]);
   } else {
     const entry = await store.createDoc(app.folder);
     await openFile(entry);
@@ -231,6 +267,16 @@ async function boot(): Promise<void> {
       app.focusMode = !app.focusMode;
       applyFocusMode();
       renderStrip();
+      e.preventDefault();
+      return;
+    }
+    if (e.code === "KeyO" && !e.shiftKey) {
+      await openViaDialog();
+      e.preventDefault();
+      return;
+    }
+    if (e.code === "KeyS" && !e.shiftKey) {
+      await saveNow();
       e.preventDefault();
       return;
     }
