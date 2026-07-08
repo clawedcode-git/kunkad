@@ -5,20 +5,17 @@ import type { FileEntry } from "../persistence/store";
  * plain text list, filename only, mtime order, active file marked by ink
  * weight. Empty state: one dimmed line, "Nothing yet — ⌘N".
  *
- * Two ways in, so it's discoverable without cluttering the page:
- *  - PEEK: a faint handle at the window's left edge; hovering it slides the
- *    sidebar in, moving away slides it back out.
- *  - PIN: ⌘\ (or the View menu, or clicking the handle) keeps it open for
- *    deliberate browsing until toggled off.
- * Visible = pinned OR peeking.
+ * A visible toggle icon sits top-left (right of the traffic lights). It
+ * shows/hides the sidebar and the sidebar STAYS in that state — no auto-
+ * hide. ⌘\ and the View menu drive the same toggle. The icon fades with
+ * the rest of the chrome while typing and returns on mouse move.
  */
 export class Sidebar {
   readonly el: HTMLElement;
-  private edge: HTMLElement;
+  readonly toggleBtn: HTMLElement;
   private list: HTMLElement;
   private activePath: string | null = null;
-  private pinned = false;
-  private peeking = false;
+  private open = false;
 
   constructor(
     parent: HTMLElement,
@@ -30,38 +27,34 @@ export class Sidebar {
     this.list = document.createElement("ul");
     this.el.appendChild(this.list);
 
-    // Left-edge handle: always present so the sidebar is never truly lost.
-    this.edge = document.createElement("button");
-    this.edge.id = "sidebar-edge";
-    this.edge.setAttribute("aria-label", "Show drafts");
-    this.edge.addEventListener("mouseenter", () => this.setPeek(true));
-    this.edge.addEventListener("click", () => this.toggle()); // click = pin
-    // Leaving the sidebar retracts a peek (a pin stays put).
-    this.el.addEventListener("mouseleave", () => this.setPeek(false));
+    this.toggleBtn = document.createElement("button");
+    this.toggleBtn.id = "sidebar-toggle";
+    this.toggleBtn.setAttribute("aria-label", "Toggle sidebar");
+    this.toggleBtn.title = "Toggle sidebar (⌘\\)";
+    // Sidebar glyph: panel outline with a divider for the rail.
+    this.toggleBtn.innerHTML =
+      `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" ` +
+      `stroke="currentColor" stroke-width="1.6" stroke-linecap="round" ` +
+      `stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/>` +
+      `<line x1="9.5" y1="4.5" x2="9.5" y2="19.5"/></svg>`;
+    this.toggleBtn.addEventListener("click", () => this.toggle());
 
-    parent.append(this.edge, this.el);
+    parent.append(this.toggleBtn, this.el);
     this.apply();
   }
 
   private apply(): void {
-    this.el.classList.toggle("open", this.pinned || this.peeking);
-    this.edge.classList.toggle("hidden", this.pinned || this.peeking);
-  }
-
-  private setPeek(on: boolean): void {
-    if (this.pinned) return; // pinned sidebar ignores hover
-    this.peeking = on;
-    this.apply();
+    this.el.classList.toggle("open", this.open);
+    this.toggleBtn.classList.toggle("active", this.open);
   }
 
   get visible(): boolean {
-    return this.pinned || this.peeking;
+    return this.open;
   }
 
-  /** ⌘\ / View menu / edge click: pin toggle. */
+  /** ⌘\ / View menu / toggle icon. Stays where set — no auto-hide. */
   toggle(force?: boolean): void {
-    this.pinned = force ?? !this.pinned;
-    this.peeking = false;
+    this.open = force ?? !this.open;
     this.apply();
   }
 
@@ -86,10 +79,7 @@ export class Sidebar {
       li.textContent = entry.name;
       li.dataset.path = entry.path;
       li.classList.toggle("active", entry.path === this.activePath);
-      li.addEventListener("click", () => {
-        this.onSelect(entry);
-        this.setPeek(false); // picking a file from a peek retracts it
-      });
+      li.addEventListener("click", () => this.onSelect(entry));
       this.list.appendChild(li);
     }
   }

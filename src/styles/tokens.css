@@ -108,7 +108,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   #editor .milkdown .ProseMirror :is(p, h1, h2, h3, h4, h5, h6, li, pre, blockquote),
   #sidebar,
-  #sidebar-edge::before,
+  #sidebar-toggle,
   #strip {
     transition: none;
   }
@@ -159,42 +159,37 @@ body.chrome-hidden #strip {
   pointer-events: none;
 }
 
-/* Left-edge handle: a faint sliver, always present so the hidden sidebar
-   is discoverable. Hovering it peeks the sidebar; clicking pins it. */
-#sidebar-edge {
+/* Sidebar toggle: a visible control top-left, right of the traffic lights.
+   Toggles the sidebar and it stays put — no auto-hide. Fades with the rest
+   of the chrome while typing, returns on mouse move. Sits above the sidebar
+   so it stays clickable to collapse it. */
+#sidebar-toggle {
   position: fixed;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 14px;
+  top: 12px;
+  left: 88px;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: none;
-  padding: 0;
+  border-radius: 5px;
   background: transparent;
+  color: var(--dim);
   cursor: pointer;
-  z-index: 9;
+  z-index: 21;
+  transition: opacity 200ms ease-out, color 140ms ease, background 140ms ease;
 }
-#sidebar-edge::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 3px;
-  height: 46px;
-  border-radius: 0 3px 3px 0;
-  background: var(--dim);
-  opacity: 0.35;
-  transition: opacity 160ms ease, height 160ms ease;
+#sidebar-toggle:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
 }
-#sidebar-edge:hover::before {
-  opacity: 0.8;
-  height: 72px;
+#sidebar-toggle.active {
+  color: var(--ink);
 }
-#sidebar-edge.hidden {
-  pointer-events: none;
-}
-#sidebar-edge.hidden::before {
+body.chrome-hidden #sidebar-toggle {
   opacity: 0;
+  pointer-events: none;
 }
 
 /* Sidebar: 232px overlay — never reflows the page. Plain text list. */
