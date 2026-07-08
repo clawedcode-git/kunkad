@@ -1,4 +1,4 @@
-import { open as openDialog } from "@tauri-apps/plugin-dialog";
+import { open as openDialog, save as saveDialog } from "@tauri-apps/plugin-dialog";
 import { listen } from "@tauri-apps/api/event";
 import { editorViewCtx, type Editor } from "@milkdown/kit/core";
 import { ChromeFade } from "./chrome/fade";
@@ -35,6 +35,8 @@ const app = {
   current: null as FileEntry | null,
   readOnly: false,
   focusMode: false,
+  /** Latest serialized markdown — the source of truth for Save As. */
+  lastMarkdown: "",
   editorRoot: null as unknown as HTMLElement,
   strip: null as unknown as HTMLElement,
   stripStatus: null as unknown as HTMLElement,
@@ -47,8 +49,12 @@ const app = {
 };
 
 function renderStrip(): void {
+  if (!app.current) {
+    app.stripStatus.textContent = "No document";
+    return;
+  }
   const words = (app.editorRoot.textContent ?? "").trim().split(/\s+/).filter(Boolean).length;
-  const name = app.current?.name ?? "no file";
+  const name = app.current.name;
   const sound = app.engine
     ? app.engine.muted
       ? "♪ muted"
@@ -81,6 +87,7 @@ function applyFocusMode(): void {
 async function mountEditor(markdown: string): Promise<void> {
   app.editor?.destroy();
   app.editorRoot.replaceChildren();
+  app.lastMarkdown = markdown;
   const verdict = inspectMarkdown(markdown);
   app.readOnly = verdict.readOnly;
   showBanner(verdict.readOnly ? bannerText(verdict) : null);
@@ -88,12 +95,18 @@ async function mountEditor(markdown: string): Promise<void> {
     readOnly: verdict.readOnly,
     scroller: app.editorRoot,
     onMarkdownChange: (md) => {
+      app.lastMarkdown = md;
       if (!app.readOnly) app.saver.changed(md);
       renderStrip();
     },
   });
   if (app.focusMode) applyFocusMode(); // focus mode survives file switches
   (app.editorRoot.querySelector(".ProseMirror") as HTMLElement | null)?.focus();
+}
+
+/** Auto-named untitled files have no real name yet — saving one prompts. */
+function isUnnamed(name: string): boolean {
+  return /^untitled(-\d+)?\.md$/i.test(name);
 }
 
 async function openFile(entry: FileEntry): Promise<void> {
@@ -134,14 +147,75 @@ async function openViaDialog(): Promise<void> {
   });
 }
 
-/** ⌘S: flush the pending autosave now. Explicit saves get a quiet ack. */
+/** ⌘S: flush now. An untitled doc gets prompted for a real name first. */
 async function saveNow(): Promise<void> {
   if (app.readOnly) {
     app.notices.show("Read-only — nothing to save");
     return;
   }
+  if (app.current && isUnnamed(app.current.name)) {
+    await saveAs();
+    return;
+  }
   await app.saver.flush();
   app.notices.show("Saved");
+}
+
+/**
+ * ⌘⇧S / naming an untitled doc: pick a destination, then move there.
+ * An untitled placeholder is renamed (no orphan); a named doc is copied,
+ * leaving the original — standard Save As.
+ */
+async function saveAs(): Promise<void> {
+  if (!app.current) return;
+  await app.saver.flush(); // untitled file holds the latest bytes before the move
+  const suggested = isUnnamed(app.current.name) ? "untitled.md" : app.current.name;
+  const dest = await saveDialog({
+    title: "Save As",
+    defaultPath: app.folder ? `${app.folder}/${suggested}` : suggested,
+    filters: [{ name: "Markdown", extensions: ["md", "markdown"] }],
+  });
+  if (typeof dest !== "string") return; // cancelled
+  const path = /\.(md|markdown)$/i.test(dest) ? dest : `${dest}.md`;
+
+  try {
+    let mtime: number;
+    if (isUnnamed(app.current.name)) {
+      mtime = await store.renameDoc(app.current.path, path); // move, no orphan
+    } else {
+      const res = await store.saveDoc(path, app.lastMarkdown, null); // copy
+      mtime = res.mtime_ms;
+    }
+    app.current = { name: path.split("/").pop() ?? path, path, modified_ms: mtime };
+    app.saver.open(path, mtime);
+    await store.saveConfig({ folder: app.folder, last_doc: path });
+    await refreshSidebar();
+    app.sidebar.setActive(path);
+    renderStrip();
+    app.notices.show(`Saved as ${app.current.name}`);
+  } catch (err) {
+    app.notices.show(`Save As failed: ${err}`);
+  }
+}
+
+/** ⌘W: flush and close the current document to an empty state. */
+async function closeDocument(): Promise<void> {
+  await app.saver.flush();
+  app.saver.open("", 0);
+  app.current = null;
+  app.readOnly = false;
+  app.editor?.destroy();
+  app.editor = null;
+  app.lastMarkdown = "";
+  showBanner(null);
+  app.editorRoot.classList.remove("focus-mode");
+  const empty = document.createElement("div");
+  empty.id = "empty-state";
+  empty.innerHTML = `<p>No document open</p><span>⌘N new · ⌘O open · ⌘\\ library</span>`;
+  app.editorRoot.replaceChildren(empty);
+  app.sidebar.setActive(null);
+  await store.saveConfig({ folder: app.folder, last_doc: null });
+  renderStrip();
 }
 
 /** ⌘\: toggle the folder sidebar. */
@@ -283,6 +357,12 @@ async function boot(): Promise<void> {
         break;
       case "save":
         void saveNow();
+        break;
+      case "save_as":
+        void saveAs();
+        break;
+      case "close":
+        void closeDocument();
         break;
       case "toggle_sidebar":
         toggleSidebar();

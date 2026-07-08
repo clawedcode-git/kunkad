@@ -18,8 +18,15 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
             .accelerator("CmdOrCtrl+O")
             .build(app)?)
         .separator()
+        .item(&MenuItemBuilder::with_id("close", "Close")
+            .accelerator("CmdOrCtrl+W")
+            .build(app)?)
+        .separator()
         .item(&MenuItemBuilder::with_id("save", "Save")
             .accelerator("CmdOrCtrl+S")
+            .build(app)?)
+        .item(&MenuItemBuilder::with_id("save_as", "Save As…")
+            .accelerator("CmdOrCtrl+Shift+S")
             .build(app)?)
         .build()?;
 
@@ -66,7 +73,10 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
     app.on_menu_event(move |app, event| {
         // Predefined items handle themselves; only our custom ids need routing.
         let id = event.id().0.as_str();
-        if matches!(id, "new" | "open" | "save" | "toggle_sidebar" | "toggle_focus") {
+        if matches!(
+            id,
+            "new" | "open" | "save" | "save_as" | "close" | "toggle_sidebar" | "toggle_focus"
+        ) {
             let _ = app.emit("menu", id);
         }
     });

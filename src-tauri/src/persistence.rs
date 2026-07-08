@@ -133,6 +133,16 @@ pub fn create_doc(folder: &Path) -> Result<FileEntry, String> {
     })
 }
 
+/// Rename/move a doc (naming an untitled file). Refuses to clobber a
+/// different existing file so a name collision never eats content.
+pub fn rename_doc(from: &Path, to: &Path) -> Result<f64, String> {
+    if from != to && to.exists() {
+        return Err(format!("{} already exists", to.display()));
+    }
+    fs::rename(from, to).map_err(|e| format!("rename failed: {e}"))?;
+    mtime_ms(to)
+}
+
 // ---- tauri commands (thin wrappers) ----
 
 #[derive(Serialize, Deserialize, Default, Debug)]
@@ -190,6 +200,11 @@ pub fn cmd_create_doc(folder: String) -> Result<FileEntry, String> {
 #[tauri::command]
 pub fn cmd_stat_mtime(path: String) -> Option<f64> {
     mtime_ms(Path::new(&path)).ok()
+}
+
+#[tauri::command]
+pub fn cmd_rename_doc(from: String, to: String) -> Result<f64, String> {
+    rename_doc(Path::new(&from), Path::new(&to))
 }
 
 #[cfg(test)]
@@ -257,6 +272,24 @@ mod tests {
             list.iter().map(|e| e.name.as_str()).collect::<Vec<_>>(),
             vec!["new.md", "old.md"]
         );
+    }
+
+    #[test]
+    fn rename_moves_content_and_refuses_to_clobber() {
+        let dir = tempfile::tempdir().unwrap();
+        let from = dir.path().join("untitled.md");
+        let to = dir.path().join("essay.md");
+        fs::write(&from, "my words").unwrap();
+
+        rename_doc(&from, &to).unwrap();
+        assert!(!from.exists());
+        assert_eq!(fs::read_to_string(&to).unwrap(), "my words");
+
+        // Renaming onto an existing different file is refused.
+        let other = dir.path().join("taken.md");
+        fs::write(&other, "theirs").unwrap();
+        assert!(rename_doc(&to, &other).is_err());
+        assert_eq!(fs::read_to_string(&other).unwrap(), "theirs");
     }
 
     #[test]

@@ -32,6 +32,7 @@ export const store = {
     invoke<SaveResult>("cmd_save_doc", { path, content, expectedMtimeMs }),
   createDoc: (folder: string) => invoke<FileEntry>("cmd_create_doc", { folder }),
   statMtime: (path: string) => invoke<number | null>("cmd_stat_mtime", { path }),
+  renameDoc: (from: string, to: string) => invoke<number>("cmd_rename_doc", { from, to }),
 };
 
 export type Store = typeof store;

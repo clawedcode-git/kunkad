@@ -19,6 +19,7 @@ pub fn run() {
             persistence::cmd_save_doc,
             persistence::cmd_create_doc,
             persistence::cmd_stat_mtime,
+            persistence::cmd_rename_doc,
             chrome::set_traffic_lights_visible,
         ])
         .run(tauri::generate_context!())
