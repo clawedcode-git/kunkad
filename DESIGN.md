@@ -46,7 +46,7 @@ Dark mode follows system appearance; no manual toggle in v1.
 
 ## Components
 
-- **Sidebar:** 232px overlay (never reflows the page), plain text list, filename only, mtime sort, active file = ink weight not background. Empty: "Nothing yet — ⌘N" dimmed.
+- **Sidebar:** 232px overlay (never reflows the page), plain text list, filename only, mtime sort, active file = ink weight not background. Empty: "Nothing yet — ⌘N" dimmed. Access: a faint left-edge handle peeks it on hover (auto-hides on leave); ⌘\ / View menu / clicking the handle pins it open until toggled off.
 - **Status strip:** bottom, right-aligned, mono: `filename · 412 words · focus ● · ♪ olympia`. Hover-only, with one exception: notices auto-reveal ~5s, persist on next hover until dismissed. Never modal.
 - **Read-only banner:** persistent single line, chrome mono, copyable page, caret suppressed, actions: "Edit a copy" / "Open in default editor". Never an alert box.
 - **First-run scene:** empty paper page, one centered serif line ("Choose where your writing lives"), one action → native panel. Never a bare dialog on grey.

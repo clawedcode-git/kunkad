@@ -108,6 +108,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   #editor .milkdown .ProseMirror :is(p, h1, h2, h3, h4, h5, h6, li, pre, blockquote),
   #sidebar,
+  #sidebar-edge::before,
   #strip {
     transition: none;
   }
@@ -156,6 +157,44 @@ body {
 body.chrome-hidden #strip {
   opacity: 0;
   pointer-events: none;
+}
+
+/* Left-edge handle: a faint sliver, always present so the hidden sidebar
+   is discoverable. Hovering it peeks the sidebar; clicking pins it. */
+#sidebar-edge {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 9;
+}
+#sidebar-edge::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 46px;
+  border-radius: 0 3px 3px 0;
+  background: var(--dim);
+  opacity: 0.35;
+  transition: opacity 160ms ease, height 160ms ease;
+}
+#sidebar-edge:hover::before {
+  opacity: 0.8;
+  height: 72px;
+}
+#sidebar-edge.hidden {
+  pointer-events: none;
+}
+#sidebar-edge.hidden::before {
+  opacity: 0;
 }
 
 /* Sidebar: 232px overlay — never reflows the page. Plain text list. */
