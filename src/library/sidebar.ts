@@ -46,8 +46,6 @@ export class Sidebar {
   private apply(): void {
     this.el.classList.toggle("open", this.open);
     this.toggleBtn.classList.toggle("active", this.open);
-    // Shift the page so an open sidebar never covers the text.
-    document.body.classList.toggle("sidebar-open", this.open);
   }
 
   get visible(): boolean {

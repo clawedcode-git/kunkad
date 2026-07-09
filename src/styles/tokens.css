@@ -68,20 +68,24 @@ body {
   overflow: hidden;
 }
 
-/* The page IS the app: one centered ~60ch column. */
+/* The page IS the app: the writing column lives in the pane to the right
+   of the sidebar's lane. The lane is reserved permanently (256px = 232
+   sidebar + 24 gutter) so toggling the sidebar never shifts the text — it
+   just fills the reserved space. The column centers within the pane.
+   Below 700px the lane collapses to a plain gutter so narrow windows keep
+   a usable measure (the sidebar overlays there). */
 #editor {
   height: 100vh;
   overflow-y: auto;
-  /* Top padding clears the traffic-light overlay; typewriter scroll keeps
-     the caret centered so the writing line never hides under it. */
-  padding: 38vh 24px 45vh;
-  transition: padding-left 200ms ease-out;
+  /* top clears the traffic-light overlay; bottom lets the last line rise
+     to center via typewriter scroll. */
+  padding: 38vh 24px 45vh 256px;
 }
 
-/* Open sidebar pushes the text column right instead of covering it — the
-   232px column recenters in the remaining space. */
-body.sidebar-open #editor {
-  padding-left: 256px; /* 232 sidebar + 24 gutter */
+@media (max-width: 700px) {
+  #editor {
+    padding-left: 24px;
+  }
 }
 
 #editor .milkdown {
@@ -113,7 +117,6 @@ body.sidebar-open #editor {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #editor,
   #editor .milkdown .ProseMirror :is(p, h1, h2, h3, h4, h5, h6, li, pre, blockquote),
   #sidebar,
   #sidebar-toggle,
