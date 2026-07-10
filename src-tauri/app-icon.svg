@@ -1,98 +1,101 @@
 <svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#23201A"/>
-      <stop offset="1" stop-color="#13110E"/>
+      <stop offset="0" stop-color="#FAF9F5"/>
+      <stop offset="1" stop-color="#EFEBE0"/>
     </linearGradient>
-    <radialGradient id="glow" cx="0.52" cy="0.44" r="0.62">
-      <stop offset="0" stop-color="#3C362B" stop-opacity="0.95"/>
-      <stop offset="1" stop-color="#3C362B" stop-opacity="0"/>
+    <linearGradient id="head" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A2723"/>
+      <stop offset="1" stop-color="#15130F"/>
+    </linearGradient>
+    <linearGradient id="crest" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C85A44"/>
+      <stop offset="1" stop-color="#A8402F"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C9A552"/>
+      <stop offset="1" stop-color="#9C7A34"/>
+    </linearGradient>
+    <radialGradient id="seer" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#E8A33C" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#E8A33C" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2A2622"/>
-      <stop offset="1" stop-color="#0C0B09"/>
-    </linearGradient>
+    <!-- four-point sparkle, unit radius 1 -->
+    <path id="spark" d="M0 -1 Q0.13 -0.13 1 0 Q0.13 0.13 0 1 Q-0.13 0.13 -1 0 Q-0.13 -0.13 0 -1 Z"/>
   </defs>
 
-  <!-- App tile -->
+  <!-- Paper tile -->
   <rect x="0" y="0" width="1024" height="1024" rx="230" fill="url(#tile)"/>
   <rect x="6" y="6" width="1012" height="1012" rx="226" fill="none"
-        stroke="#F7F5EF" stroke-opacity="0.06" stroke-width="12"/>
-  <ellipse cx="512" cy="490" rx="430" ry="390" fill="url(#glow)"/>
+        stroke="#1B1A17" stroke-opacity="0.06" stroke-width="12"/>
 
-  <!-- Perch: a serif hairline, the page the hen stands on -->
-  <g stroke="#F7F5EF" stroke-opacity="0.22" stroke-linecap="round">
-    <line x1="322" y1="884" x2="628" y2="884" stroke-width="10"/>
-    <line x1="322" y1="866" x2="322" y2="902" stroke-width="8"/>
-    <line x1="628" y1="866" x2="628" y2="902" stroke-width="8"/>
+  <!-- Mystic: celestial ring, a beaded astrolabe dial behind the bird -->
+  <g fill="none" stroke="url(#gold)">
+    <circle cx="548" cy="548" r="392" stroke-opacity="0.30" stroke-width="2.5"/>
+    <circle cx="548" cy="548" r="372" stroke-opacity="0.55" stroke-width="4"
+            stroke-dasharray="2.5 30" stroke-linecap="round"/>
   </g>
 
-  <!-- Bold sweeping tail (behind body) — arched rooster plumes -->
-  <g fill="#F7F5EF">
-    <path d="M300 610 C168 588 108 470 150 300 C214 372 268 300 296 372
-             C260 470 330 540 336 566 Z"/>
-    <path d="M292 636 C150 636 70 566 60 452 C168 470 244 452 300 566 Z"/>
-  </g>
-  <!-- Top plume as a pen nib: the 'knowledge' note -->
-  <path d="M336 566 C330 540 260 470 296 372 C268 300 214 372 150 300
-           C108 470 168 588 300 610 Z" fill="#F7F5EF"/>
-  <path d="M196 344 L316 548" stroke="#1B1A17" stroke-opacity="0.5"
-        stroke-width="7" stroke-linecap="round" fill="none"/>
-  <circle cx="228" cy="430" r="15" fill="#C0533F"/>
-
-  <!-- Legs — a confident wide stance -->
-  <g stroke="#E8A33C" stroke-width="16" stroke-linecap="round" fill="none">
-    <path d="M452 764 L424 858"/>
-    <path d="M534 764 L556 858"/>
-    <path d="M424 858 L392 884 M424 858 L420 892 M424 858 L456 888"/>
-    <path d="M556 858 L524 888 M556 858 L560 892 M556 858 L588 884"/>
-  </g>
-
-  <!-- Swept-back crest (behind head), spiky and bold -->
-  <g fill="#C0533F">
-    <path d="M690 300 C724 236 786 214 838 226 C790 250 772 300 748 336 Z"/>
-    <path d="M648 300 C666 232 716 196 774 196 C736 236 726 292 712 336 Z"/>
-    <path d="M612 320 C614 256 652 210 706 198 C680 244 682 300 676 344 Z"/>
-  </g>
-
-  <!-- Rooster body: overlapping paper forms, chest thrust forward -->
-  <g fill="#F7F5EF">
-    <ellipse cx="470" cy="606" rx="256" ry="204"/>
-    <ellipse cx="612" cy="536" rx="156" ry="182"/>
-    <ellipse cx="676" cy="470" rx="102" ry="132"/>
-    <circle cx="712" cy="404" r="122"/>
-  </g>
-
-  <!-- Folded wing with a sharp feather edge -->
-  <path d="M330 560 C420 500 548 508 606 600 C568 668 470 706 384 682
-           C338 668 312 610 330 560 Z" fill="#E6E1D5"/>
-  <g stroke="#CFC8B8" stroke-width="8" stroke-linecap="round" fill="none">
-    <path d="M408 560 C468 560 528 584 568 624"/>
-    <path d="M392 606 C450 606 508 628 546 664"/>
-    <path d="M382 652 C432 652 484 668 520 696"/>
-  </g>
-
-  <!-- Beak, open with a little crow -->
-  <path d="M818 392 L918 424 L820 452 C808 432 808 414 818 392 Z" fill="#E8A33C"/>
-  <path d="M820 452 L906 470 L822 486 C816 476 816 462 820 452 Z" fill="#D98E2A"/>
-
-  <!-- Wattle -->
-  <path d="M804 486 C834 506 838 552 812 582 C788 562 784 518 804 486 Z"
-        fill="#C0533F"/>
-
-  <!-- Cool shades: two lenses + a bridge, catching a highlight -->
+  <!-- Mystic: gold crescent moon, upper-left -->
   <g>
-    <path d="M636 372 C636 348 662 336 692 338 C726 340 740 356 738 380
-             C736 406 712 420 682 418 C650 416 636 398 636 372 Z"
-          fill="url(#shade)" stroke="#0C0B09" stroke-width="4"/>
-    <path d="M760 380 C760 358 784 348 812 350 C842 352 856 366 854 388
-             C852 412 830 424 802 422 C772 420 760 402 760 380 Z"
-          fill="url(#shade)" stroke="#0C0B09" stroke-width="4"/>
-    <path d="M738 372 C746 366 754 366 760 372" stroke="#0C0B09"
-          stroke-width="9" fill="none" stroke-linecap="round"/>
-    <path d="M648 360 C664 350 682 350 700 358" stroke="#F7F5EF"
-          stroke-opacity="0.6" stroke-width="7" fill="none" stroke-linecap="round"/>
-    <path d="M774 366 C788 358 804 358 818 364" stroke="#F7F5EF"
-          stroke-opacity="0.45" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="236" cy="242" r="64" fill="url(#gold)"/>
+    <circle cx="264" cy="228" r="56" fill="url(#tile)"/>
   </g>
+
+  <!-- Mystic: scattered sparkle-stars -->
+  <g fill="url(#gold)">
+    <use href="#spark" transform="translate(352 172) scale(15)"/>
+    <use href="#spark" transform="translate(158 512) scale(22)"/>
+    <use href="#spark" transform="translate(300 792) scale(14)"/>
+    <use href="#spark" transform="translate(858 668) scale(20)"/>
+    <use href="#spark" transform="translate(792 156) scale(11)"/>
+  </g>
+
+  <!-- Flowing comb — a single sweeping ribbon-red form -->
+  <path d="M470 250
+           C560 176 664 168 726 214
+           C700 232 686 258 690 288
+           C742 258 792 262 826 296
+           C788 306 766 336 766 372
+           C812 356 852 372 872 410
+           C826 410 796 440 792 484
+           L560 430
+           C512 372 470 320 470 250 Z"
+        fill="url(#crest)"/>
+
+  <!-- Rooster head + neck, one bold geometric silhouette -->
+  <path d="M300 792
+           C300 620 372 470 560 430
+           C700 402 792 470 792 484
+           C792 560 748 604 690 628
+           C742 664 748 720 720 780
+           C700 758 668 748 636 756
+           C648 800 632 848 588 872
+           C576 842 548 826 516 828
+           C452 832 372 828 328 812
+           C310 806 300 800 300 792 Z"
+        fill="url(#head)"/>
+
+  <!-- Sharp beak -->
+  <path d="M792 484 L936 512 L800 566 C782 536 782 512 792 484 Z"
+        fill="#E8A33C"/>
+  <path d="M800 528 L936 512" stroke="#B97C22" stroke-width="7"
+        stroke-linecap="round"/>
+
+  <!-- Wattle under the beak -->
+  <path d="M786 560 C820 582 826 640 796 680 C766 652 762 600 786 560 Z"
+        fill="url(#crest)"/>
+
+  <!-- The seer's eye: a mystic glow, then a gold iris + ink pupil + glint -->
+  <circle cx="640" cy="512" r="90" fill="url(#seer)"/>
+  <circle cx="640" cy="512" r="44" fill="#FAF9F5"/>
+  <circle cx="640" cy="512" r="30" fill="url(#gold)"/>
+  <circle cx="648" cy="512" r="17" fill="#15130F"/>
+  <use href="#spark" transform="translate(628 498) scale(7)" fill="#FAF9F5"/>
+
+  <!-- Nib-slit hairline in the tail sweep: the 'knowledge' note -->
+  <path d="M356 764 C420 700 470 630 512 560" stroke="#FAF9F5"
+        stroke-opacity="0.16" stroke-width="10" fill="none"
+        stroke-linecap="round"/>
+  <circle cx="404" cy="716" r="13" fill="url(#crest)"/>
 </svg>
