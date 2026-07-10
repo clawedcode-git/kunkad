@@ -373,6 +373,12 @@ async function boot(): Promise<void> {
     }
   });
 
+  // No browser context menu on the page — KunKad is an instrument, not a
+  // web view. The native menu only offers Reload / Inspect / Back, all of
+  // which are noise here (Reload would drop in-flight editor state). Cut,
+  // copy, and paste stay on their keyboard shortcuts.
+  window.addEventListener("contextmenu", (e) => e.preventDefault());
+
   // Remaining debug chords not surfaced in the menu (⌘⇧…).
   window.addEventListener("keydown", async (e: KeyboardEvent) => {
     if (!e.metaKey || !e.shiftKey) return;
