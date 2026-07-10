@@ -102,6 +102,16 @@ body {
   outline: none;
 }
 
+/* WebKit won't blink the caret in a truly empty block. The empty-caret
+   plugin tags the lone empty paragraph `kk-empty`; this gives it a
+   zero-width inline box so WebKit treats the line as non-empty and blinks.
+   Invisible to the writer — the page still reads as blank. */
+#editor .milkdown .ProseMirror p.kk-empty::before {
+  content: "\200B";
+  display: inline-block;
+  width: 0;
+}
+
 /* Focus mode: dim everything except the active unit (.kk-active, set by
    the focus plugin). The 200ms ease is "the room going quiet". */
 #editor .milkdown .ProseMirror :is(p, h1, h2, h3, h4, h5, h6, li, pre, blockquote) {

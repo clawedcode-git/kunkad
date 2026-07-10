@@ -5,6 +5,7 @@ import { listener, listenerCtx } from "@milkdown/kit/plugin/listener";
 import { $prose } from "@milkdown/kit/utils";
 import { focusPlugin } from "./focus-plugin";
 import { typewriterScroll } from "./typewriter-scroll";
+import { emptyCaret } from "./empty-caret";
 
 export interface EditorOptions {
   /** Fires with the full markdown on every user edit. */
@@ -38,7 +39,8 @@ export async function createEditor(
     .use(commonmark)
     .use(history)
     .use(listener)
-    .use($prose(() => focusPlugin()));
+    .use($prose(() => focusPlugin()))
+    .use($prose(() => emptyCaret()));
 
   if (options.scroller) {
     const scroller = options.scroller;
