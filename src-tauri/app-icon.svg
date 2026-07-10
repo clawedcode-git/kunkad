@@ -1,0 +1,81 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#23201A"/>
+      <stop offset="1" stop-color="#13110E"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.52" cy="0.46" r="0.6">
+      <stop offset="0" stop-color="#3A342A" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#3A342A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- App tile -->
+  <rect x="0" y="0" width="1024" height="1024" rx="230" fill="url(#tile)"/>
+  <rect x="6" y="6" width="1012" height="1012" rx="226" fill="none"
+        stroke="#F7F5EF" stroke-opacity="0.06" stroke-width="12"/>
+  <ellipse cx="512" cy="500" rx="420" ry="380" fill="url(#glow)"/>
+
+  <!-- Perch line: a serif hairline, the page the hen stands on -->
+  <g stroke="#F7F5EF" stroke-opacity="0.22" stroke-linecap="round">
+    <line x1="330" y1="872" x2="612" y2="872" stroke-width="10"/>
+    <line x1="330" y1="854" x2="330" y2="890" stroke-width="8"/>
+    <line x1="612" y1="854" x2="612" y2="890" stroke-width="8"/>
+  </g>
+
+  <!-- Tail feathers (behind the body) -->
+  <g fill="#F7F5EF">
+    <path d="M296 596 C210 540 150 470 138 372 C214 404 276 470 316 566 Z"/>
+    <path d="M286 612 C176 590 118 540 92 470 C176 470 246 512 306 592 Z"/>
+  </g>
+  <!-- Top tail feather styled as a pen nib: the 'knowledge' note -->
+  <path d="M312 566 C270 470 214 404 138 372 C150 470 210 540 296 596 Z"
+        fill="#F7F5EF"/>
+  <path d="M172 402 L286 556" stroke="#1B1A17" stroke-opacity="0.55"
+        stroke-width="7" stroke-linecap="round" fill="none"/>
+  <circle cx="212" cy="452" r="15" fill="#C0533F"/>
+
+  <!-- Legs -->
+  <g stroke="#E8A33C" stroke-width="16" stroke-linecap="round" fill="none">
+    <path d="M446 760 L436 852"/>
+    <path d="M520 760 L528 852"/>
+    <path d="M436 852 L406 878 M436 852 L436 884 M436 852 L466 880"/>
+    <path d="M528 852 L498 880 M528 852 L528 884 M528 852 L558 880"/>
+  </g>
+
+  <!-- Comb (behind head) -->
+  <g fill="#C0533F">
+    <circle cx="640" cy="312" r="34"/>
+    <circle cx="688" cy="292" r="38"/>
+    <circle cx="734" cy="308" r="32"/>
+  </g>
+
+  <!-- Hen body: overlapping paper forms merge into one silhouette -->
+  <g fill="#F7F5EF">
+    <ellipse cx="470" cy="602" rx="252" ry="202"/>
+    <ellipse cx="602" cy="540" rx="150" ry="172"/>
+    <ellipse cx="668" cy="482" rx="98" ry="126"/>
+    <circle cx="702" cy="410" r="120"/>
+  </g>
+
+  <!-- Folded wing -->
+  <path d="M338 566 C420 512 540 520 596 606 C560 664 470 700 388 676
+           C346 662 322 612 338 566 Z" fill="#E6E1D5"/>
+  <g stroke="#CFC8B8" stroke-width="8" stroke-linecap="round" fill="none">
+    <path d="M412 566 C470 566 528 588 566 626"/>
+    <path d="M396 610 C452 610 508 630 544 664"/>
+  </g>
+
+  <!-- Beak -->
+  <path d="M806 396 L902 430 L806 470 C792 446 792 420 806 396 Z" fill="#E8A33C"/>
+  <path d="M806 433 L902 430" stroke="#B97C22" stroke-width="7"
+        stroke-linecap="round"/>
+
+  <!-- Wattle -->
+  <path d="M792 470 C820 486 824 528 800 556 C778 540 774 500 792 470 Z"
+        fill="#C0533F"/>
+
+  <!-- Eye -->
+  <circle cx="736" cy="392" r="21" fill="#1B1A17"/>
+  <circle cx="744" cy="384" r="7" fill="#F7F5EF"/>
+</svg>
