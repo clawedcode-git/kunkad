@@ -1,7 +1,46 @@
-# Tauri + Vanilla TS
+# KunKad
 
-This template should help get you started developing with Tauri in vanilla HTML, CSS and Typescript.
+A minimal macOS markdown editor built for writing, not tooling. The page is the
+product; the interface disappears; the typewriter sound is the soul.
 
-## Recommended IDE Setup
+## What it is
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+- **Focus mode** — everything dims except the block you're writing (⌘D).
+- **Disappearing chrome** — while you type, only the page exists; the status
+  strip, traffic lights, and sidebar toggle return on the first mouse move.
+- **Typewriter sounds** — pre-decoded audio sprites played at interactive
+  latency, so each keystroke lands with the sound. Mute anytime (⌘⇧M).
+- **Your files stay yours** — plain `.md` on disk, atomic writes, and a
+  read-only guard that never rewrites front matter, HTML, footnotes, or
+  wiki-links behind your back.
+
+## Keyboard
+
+| Shortcut | Action |
+|----------|--------|
+| ⌘N | New draft |
+| ⌘O | Open… |
+| ⌘S | Save |
+| ⌘⇧S | Save As… |
+| ⌘W | Close |
+| ⌘\ | Toggle sidebar |
+| ⌘D | Focus mode |
+| ⌘⇧M | Mute / unmute sound |
+
+## Built with
+
+Tauri 2 (Rust shell) · Vite · TypeScript · Milkdown (ProseMirror) · WebAudio.
+Bundled typefaces: Literata for the page, IBM Plex Mono for the chrome.
+
+## Develop
+
+```sh
+bun install
+bun run tauri dev      # run the app
+bun run test           # TypeScript tests (Vitest)
+cargo test --manifest-path src-tauri/Cargo.toml
+bun run tauri build    # produce the .app / .dmg
+```
+
+See [DESIGN.md](DESIGN.md) for the design constitution every UI decision
+calibrates against.
