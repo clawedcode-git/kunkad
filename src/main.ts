@@ -33,6 +33,8 @@ const app = {
   editor: null as Editor | null,
   folder: null as string | null,
   current: null as FileEntry | null,
+  /** The sidebar lists only open documents, newest first — not the folder. */
+  openDocs: [] as FileEntry[],
   readOnly: false,
   focusMode: false,
   /** Latest serialized markdown — the source of truth for Save As. */
@@ -70,10 +72,24 @@ function showBanner(text: string | null): void {
   app.banner.classList.toggle("visible", text !== null);
 }
 
-async function refreshSidebar(): Promise<void> {
-  if (!app.folder) return;
-  app.sidebar.render(await store.listFolder(app.folder));
+/** Repaint the sidebar from the open-documents list. */
+function renderSidebar(): void {
+  app.sidebar.render(app.openDocs);
   app.sidebar.setActive(app.current?.path ?? null);
+}
+
+/** Add (or refresh) a document in the open list, newest first. */
+function addOpenDoc(entry: FileEntry): void {
+  const i = app.openDocs.findIndex((e) => e.path === entry.path);
+  if (i === -1) app.openDocs.unshift(entry);
+  else app.openDocs[i] = entry; // keep its place, refresh name/mtime
+  renderSidebar();
+}
+
+/** Drop a document from the open list (⌘W / a Save As move). */
+function removeOpenDoc(path: string): void {
+  app.openDocs = app.openDocs.filter((e) => e.path !== path);
+  renderSidebar();
 }
 
 function applyFocusMode(): void {
@@ -119,7 +135,7 @@ async function openFile(entry: FileEntry): Promise<void> {
     app.saver.open("", doc.mtime_ms);
   }
   await mountEditor(doc.content);
-  app.sidebar.setActive(entry.path);
+  addOpenDoc(entry);
   renderStrip();
   await store.saveConfig({ folder: app.folder, last_doc: entry.path });
 }
@@ -128,7 +144,6 @@ async function newFile(): Promise<void> {
   if (!app.folder) return;
   await app.saver.flush();
   const entry = await store.createDoc(app.folder);
-  await refreshSidebar();
   await openFile(entry);
 }
 
@@ -178,10 +193,13 @@ async function saveAs(): Promise<void> {
   if (typeof dest !== "string") return; // cancelled
   const path = /\.(md|markdown)$/i.test(dest) ? dest : `${dest}.md`;
 
+  const previousPath = app.current.path;
   try {
     let mtime: number;
+    let moved = false;
     if (isUnnamed(app.current.name)) {
       mtime = await store.renameDoc(app.current.path, path); // move, no orphan
+      moved = true;
     } else {
       const res = await store.saveDoc(path, app.lastMarkdown, null); // copy
       mtime = res.mtime_ms;
@@ -189,8 +207,9 @@ async function saveAs(): Promise<void> {
     app.current = { name: path.split("/").pop() ?? path, path, modified_ms: mtime };
     app.saver.open(path, mtime);
     await store.saveConfig({ folder: app.folder, last_doc: path });
-    await refreshSidebar();
-    app.sidebar.setActive(path);
+    // A move replaces the old entry; a copy leaves the original open too.
+    if (moved) removeOpenDoc(previousPath);
+    addOpenDoc(app.current);
     renderStrip();
     app.notices.show(`Saved as ${app.current.name}`);
   } catch (err) {
@@ -198,9 +217,22 @@ async function saveAs(): Promise<void> {
   }
 }
 
-/** ⌘W: flush and close the current document to an empty state. */
+/**
+ * ⌘W: close the current document. It leaves the sidebar, and — like closing
+ * a tab — the next open document takes its place. Closing the last one drops
+ * to the empty state.
+ */
 async function closeDocument(): Promise<void> {
   await app.saver.flush();
+  const closing = app.current?.path ?? null;
+  if (closing) removeOpenDoc(closing);
+
+  const next = app.openDocs[0];
+  if (next) {
+    await openFile(next);
+    return;
+  }
+
   app.saver.open("", 0);
   app.current = null;
   app.readOnly = false;
@@ -211,14 +243,14 @@ async function closeDocument(): Promise<void> {
   app.editorRoot.classList.remove("focus-mode");
   const empty = document.createElement("div");
   empty.id = "empty-state";
-  empty.innerHTML = `<p>No document open</p><span>⌘N new · ⌘O open · ⌘\\ library</span>`;
+  empty.innerHTML = `<p>No document open</p><span>⌘N new · ⌘O open</span>`;
   app.editorRoot.replaceChildren(empty);
-  app.sidebar.setActive(null);
+  renderSidebar();
   await store.saveConfig({ folder: app.folder, last_doc: null });
   renderStrip();
 }
 
-/** ⌘\: toggle the folder sidebar. */
+/** ⌘\: toggle the open-documents sidebar. */
 function toggleSidebar(): void {
   app.sidebar.toggle();
 }
@@ -279,11 +311,10 @@ async function boot(): Promise<void> {
   app.saver = new Autosaver(
     (path, content, expected) => store.saveDoc(path, content, expected),
     1000,
-    () => void refreshSidebar(),
+    () => renderSidebar(),
     (sidecar) => {
       const name = sidecar.split("/").pop();
       app.notices.show(`Edited elsewhere — saved a copy as ${name}`);
-      void refreshSidebar();
     },
     (err) => app.notices.show(`Save failed: ${err}`),
   );
@@ -326,7 +357,6 @@ async function boot(): Promise<void> {
     const entry = await store.createDoc(app.folder);
     await openFile(entry);
   }
-  await refreshSidebar();
 
   // Feel-engine adapter: capture-phase keydown on the editor root.
   app.editorRoot.addEventListener(

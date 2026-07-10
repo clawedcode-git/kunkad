@@ -1,9 +1,10 @@
 import type { FileEntry } from "../persistence/store";
 
 /**
- * The folder sidebar (DESIGN.md): 232px overlay — never reflows the page —
- * plain text list, filename only, mtime order, active file marked by ink
- * weight. Empty state: one dimmed line, "Nothing yet — ⌘N".
+ * The open-documents sidebar (DESIGN.md): 232px panel — a plain text list of
+ * the documents currently open, newest first, filename only, active file
+ * marked by ink weight. Closing a document (⌘W) removes it from the list.
+ * Empty state: one dimmed line, "No open files".
  *
  * A visible toggle icon sits top-left (right of the traffic lights). It
  * shows/hides the sidebar and the sidebar STAYS in that state — no auto-
@@ -23,7 +24,7 @@ export class Sidebar {
   ) {
     this.el = document.createElement("nav");
     this.el.id = "sidebar";
-    this.el.setAttribute("aria-label", "Drafts");
+    this.el.setAttribute("aria-label", "Open files");
     this.list = document.createElement("ul");
     this.el.appendChild(this.list);
 
@@ -70,7 +71,7 @@ export class Sidebar {
     if (entries.length === 0) {
       const empty = document.createElement("li");
       empty.className = "empty";
-      empty.textContent = "Nothing yet — ⌘N";
+      empty.textContent = "No open files";
       this.list.appendChild(empty);
       return;
     }
