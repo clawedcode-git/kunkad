@@ -28,9 +28,16 @@ describe("input policy", () => {
     expect(decide(key({ key: "Delete", code: "Delete" }))?.kind).toBe("backspace");
   });
 
-  it("suppresses key repeat (held keys don't machine-gun)", () => {
+  it("suppresses key repeat for typing (held char keys don't machine-gun)", () => {
     expect(decide(key({ repeat: true }))).toBeNull();
-    expect(decide(key({ key: "Backspace", code: "Backspace", repeat: true }))).toBeNull();
+    expect(decide(key({ key: " ", code: "Space", repeat: true }))).toBeNull();
+  });
+
+  it("still clicks on held erase (each removed character sounds)", () => {
+    expect(decide(key({ key: "Backspace", code: "Backspace", repeat: true }))?.kind).toBe(
+      "backspace",
+    );
+    expect(decide(key({ key: "Delete", code: "Delete", repeat: true }))?.kind).toBe("backspace");
   });
 
   it("suppresses IME composition and dead keys", () => {

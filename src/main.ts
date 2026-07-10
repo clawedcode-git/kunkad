@@ -1,5 +1,6 @@
 import { open as openDialog, save as saveDialog } from "@tauri-apps/plugin-dialog";
 import { listen } from "@tauri-apps/api/event";
+import { invoke } from "@tauri-apps/api/core";
 import { editorViewCtx, type Editor } from "@milkdown/kit/core";
 import { ChromeFade } from "./chrome/fade";
 import { NoticeArea } from "./chrome/notice";
@@ -65,6 +66,15 @@ function renderStrip(): void {
   const ro = app.readOnly ? " · read-only" : "";
   const focus = app.focusMode ? " · focus ●" : "";
   app.stripStatus.textContent = `${name}${ro} · ${words} words${focus} · ${sound}`;
+}
+
+/** Apply and persist the typing-sound on/off setting, and sync the menu
+ *  checkmark so the native "Sound > Typing Sounds" item never drifts. */
+function setSoundMuted(muted: boolean): void {
+  if (app.engine) app.engine.muted = muted;
+  localStorage.setItem("kk-muted", muted ? "1" : "0");
+  void invoke("sync_sound_menu", { enabled: !muted });
+  renderStrip();
 }
 
 function showBanner(text: string | null): void {
@@ -324,6 +334,8 @@ async function boot(): Promise<void> {
     app.engine = await FeelEngine.load("/soundpacks/olympia");
     app.engine.onKeystroke = app.harness.recordKeystroke;
     app.engine.volume = Number(localStorage.getItem("kk-volume") ?? "1");
+    // Restore the persisted typing-sound setting and sync the menu checkmark.
+    setSoundMuted(localStorage.getItem("kk-muted") === "1");
   } catch (err) {
     console.error("soundpack failed to load", err);
     app.notices.show("Soundpack failed to load — typing silently");
@@ -400,6 +412,9 @@ async function boot(): Promise<void> {
       case "toggle_focus":
         toggleFocus();
         break;
+      case "toggle_sound":
+        setSoundMuted(!(app.engine?.muted ?? false));
+        break;
     }
   });
 
@@ -423,11 +438,6 @@ async function boot(): Promise<void> {
       return;
     }
     switch (e.code) {
-      case "KeyM":
-        if (app.engine) app.engine.muted = !app.engine.muted;
-        renderStrip();
-        e.preventDefault();
-        break;
       case "KeyL":
         app.harness.toggle();
         e.preventDefault();

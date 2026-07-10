@@ -18,10 +18,15 @@ export interface PolicyInput {
 }
 
 export function decide(e: PolicyInput): FeelKeyEvent | null {
-  if (e.repeat) return null; // held key ≠ typing
   if (e.isComposing) return null; // IME composition in flight
   if (e.key === "Dead") return null; // dead key (option-e …) — no glyph yet
   if (e.metaKey || e.ctrlKey) return null; // command chords are silent
+
+  // Held keys machine-gun, so we drop repeats — EXCEPT erasing. Holding
+  // Backspace removes one character per repeat, and each removed glyph is
+  // its own text event: it should click, or a held erase goes silent.
+  const isErase = e.code === "Backspace" || e.code === "Delete";
+  if (e.repeat && !isErase) return null;
 
   switch (e.code) {
     case "Space":

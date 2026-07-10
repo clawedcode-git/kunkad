@@ -6,10 +6,18 @@
 //! Menu items emit a "menu" event to the frontend, which owns the actual
 //! open/save/toggle logic (same handlers the keyboard shortcuts call).
 
-use tauri::menu::{MenuBuilder, MenuItemBuilder, PredefinedMenuItem, SubmenuBuilder};
-use tauri::{AppHandle, Emitter, Runtime};
+use tauri::menu::{
+    CheckMenuItem, CheckMenuItemBuilder, MenuBuilder, MenuItemBuilder, PredefinedMenuItem,
+    SubmenuBuilder,
+};
+use tauri::{AppHandle, Emitter, Manager, Wry};
 
-pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
+/// The "Typing Sounds" check item, kept in managed state so the frontend
+/// (the source of truth for the mute preference) can sync its checkmark on
+/// boot and whenever the setting changes elsewhere.
+pub struct SoundCheck(pub CheckMenuItem<Wry>);
+
+pub fn build(app: &AppHandle) -> tauri::Result<()> {
     let file = SubmenuBuilder::new(app, "File")
         .item(&MenuItemBuilder::with_id("new", "New")
             .accelerator("CmdOrCtrl+N")
@@ -50,6 +58,18 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
             .build(app)?)
         .build()?;
 
+    // Sound: one discoverable toggle for typing sounds. Checked = audible;
+    // the frontend owns the actual mute state and persistence, and drives
+    // this checkmark via the sync_sound_menu command.
+    let sound_check = CheckMenuItemBuilder::with_id("toggle_sound", "Typing Sounds")
+        .accelerator("CmdOrCtrl+Shift+M")
+        .checked(true)
+        .build(app)?;
+    let sound = SubmenuBuilder::new(app, "Sound")
+        .item(&sound_check)
+        .build()?;
+    app.manage(SoundCheck(sound_check));
+
     // App menu (about / hide / quit) keeps the standard first-menu behavior.
     let app_menu = SubmenuBuilder::new(app, "KunKad")
         .item(&PredefinedMenuItem::about(app, None, None)?)
@@ -66,7 +86,7 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
         .build()?;
 
     let menu = MenuBuilder::new(app)
-        .items(&[&app_menu, &file, &edit, &view, &window])
+        .items(&[&app_menu, &file, &edit, &view, &sound, &window])
         .build()?;
     app.set_menu(menu)?;
 
@@ -75,11 +95,26 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
         let id = event.id().0.as_str();
         if matches!(
             id,
-            "new" | "open" | "save" | "save_as" | "close" | "toggle_sidebar" | "toggle_focus"
+            "new"
+                | "open"
+                | "save"
+                | "save_as"
+                | "close"
+                | "toggle_sidebar"
+                | "toggle_focus"
+                | "toggle_sound"
         ) {
             let _ = app.emit("menu", id);
         }
     });
 
     Ok(())
+}
+
+/// Force the "Typing Sounds" checkmark to match the frontend's mute state.
+/// Called on boot to reflect the persisted preference and after any toggle
+/// so the menu never drifts from the actual setting.
+#[tauri::command]
+pub fn sync_sound_menu(state: tauri::State<'_, SoundCheck>, enabled: bool) {
+    let _ = state.0.set_checked(enabled);
 }
