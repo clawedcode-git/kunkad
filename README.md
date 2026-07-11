@@ -9,7 +9,12 @@ product; the interface disappears; the typewriter sound is the soul.
 - **Disappearing chrome** — while you type, only the page exists; the status
   strip, traffic lights, and sidebar toggle return on the first mouse move.
 - **Typewriter sounds** — pre-decoded audio sprites played at interactive
-  latency, so each keystroke lands with the sound. Mute anytime (⌘⇧M).
+  latency, so each keystroke lands with the sound — held Backspace clicks per
+  character erased. Toggle from **Sound ▸ Typing Sounds** or ⌘⇧M; the choice
+  persists.
+- **Findable page** — a faint frame appears around the writing column on
+  mouse-over, so the editable region is discoverable on an otherwise
+  borderless page.
 - **Your files stay yours** — plain `.md` on disk, atomic writes, and a
   read-only guard that never rewrites front matter, HTML, footnotes, or
   wiki-links behind your back.
