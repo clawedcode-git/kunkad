@@ -10,11 +10,15 @@
 
 <br />
 
-[![Platform](https://img.shields.io/badge/platform-macOS-000000?logo=apple&logoColor=white)](https://github.com/clawedcode-git/kunkad)
-[![Built with Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://tauri.app)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Rust](https://img.shields.io/badge/Rust-000000?logo=rust&logoColor=white)](https://www.rust-lang.org)
-[![License: MIT](https://img.shields.io/badge/License-MIT-b04a3a.svg)](LICENSE)
+![platform: macOS](docs/badges/platform-macos.svg)
+&nbsp;![built with: Tauri 2](docs/badges/tauri.svg)
+&nbsp;![language: TypeScript](docs/badges/typescript.svg)
+&nbsp;![shell: Rust](docs/badges/rust.svg)
+&nbsp;[![license: MIT](docs/badges/license-mit.svg)](LICENSE)
+
+<br />
+
+<img src="docs/screenshot.png" alt="KunKad — the writing column on a clean page, with the focus block sharp and the status strip quietly present" width="820" />
 
 </div>
 

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="99" height="20" role="img" aria-label="shell: Rust">
+  <title>shell: Rust</title>
+  <g shape-rendering="crispEdges">
+    <rect width="53" height="20" rx="3" fill="#555"/>
+    <rect x="50" width="49" height="20" rx="3" fill="#b7410e"/>
+    <rect x="50" width="6" height="20" fill="#b7410e"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="400">
+    <text x="26.5" y="14.5">shell</text>
+    <text x="76" y="14.5">Rust</text>
+  </g>
+</svg>
