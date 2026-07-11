@@ -95,7 +95,20 @@ body {
   font-size: 20px;
   line-height: 1.65;
   caret-color: var(--accent);
-  outline: none;
+  /* A faint frame appears when the mouse is over the writing column, so the
+     editable region is findable on an otherwise borderless page. Outline (not
+     border) + offset: it hugs the column without reflowing the text, and it
+     obeys the chrome fade — gone while typing, back on mouse move. */
+  border-radius: 6px;
+  outline: 1px solid transparent;
+  outline-offset: 20px;
+  transition: outline-color 160ms ease-out;
+}
+#editor .milkdown:hover {
+  outline-color: var(--hairline);
+}
+body.chrome-hidden #editor .milkdown:hover {
+  outline-color: transparent;
 }
 
 #editor .milkdown .ProseMirror {
@@ -128,6 +141,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   #editor .milkdown .ProseMirror :is(p, h1, h2, h3, h4, h5, h6, li, pre, blockquote),
+  #editor .milkdown,
   #sidebar,
   #sidebar-toggle,
   #strip {
