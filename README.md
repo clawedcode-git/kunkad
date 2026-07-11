@@ -77,8 +77,13 @@ bun install
 bun run tauri dev      # run the app
 bun run test           # TypeScript tests (Vitest)
 cargo test --manifest-path src-tauri/Cargo.toml
-bun run tauri build    # produce the .app / .dmg
+bun run tauri build    # produce the .app / .dmg (unsigned)
+bun run release:mac    # signed + notarized + stapled (needs Apple creds)
 ```
+
+For a build that opens without a Gatekeeper prompt, see
+**[docs/SIGNING.md](docs/SIGNING.md)** — the build signs, notarizes, and staples
+automatically once your Apple Developer credentials are in the environment.
 
 ## 🎨 Design
 

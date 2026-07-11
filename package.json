@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "tauri": "tauri",
+    "release:mac": "bash scripts/release-macos.sh",
     "soundpack": "node scripts/generate-soundpack.mjs"
   },
   "dependencies": {
