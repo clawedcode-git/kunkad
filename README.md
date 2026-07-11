@@ -49,3 +49,7 @@ bun run tauri build    # produce the .app / .dmg
 
 See [DESIGN.md](DESIGN.md) for the design constitution every UI decision
 calibrates against.
+
+## License
+
+[MIT](LICENSE) © 2026 ClawedCode
