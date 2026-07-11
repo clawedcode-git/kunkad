@@ -32,6 +32,7 @@
 }
 
 :root {
+  color-scheme: light;
   --paper: #faf9f5;
   --ink: #1b1a17;
   --dim: rgba(27, 26, 23, 0.32);
@@ -43,8 +44,22 @@
   --font-chrome: "IBM Plex Mono", "SF Mono", Menlo, monospace;
 }
 
+/* Dark palette. Applied two ways, which must carry identical values (keep in
+   sync): explicitly when the writer picks Dark (`[data-theme="dark"]`), and
+   automatically when following the system — no explicit choice — and the OS is
+   dark. `data-theme` is set by the Appearance menu; absent means "System". */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #191713;
+  --ink: #e8e4da;
+  --dim: rgba(232, 228, 218, 0.4);
+  --sidebar: #1f1d18;
+  --hairline: #3a362e;
+  --accent: #c96a58;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
     --paper: #191713;
     --ink: #e8e4da;
     --dim: rgba(232, 228, 218, 0.4);

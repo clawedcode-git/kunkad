@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>KunKad</title>
+    <script>
+      // Apply the saved appearance before first paint so there's no flash of
+      // the wrong palette. "system" (or unset) leaves it to the OS media query.
+      try {
+        var t = localStorage.getItem("kk-theme");
+        if (t === "light" || t === "dark")
+          document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
     <script type="module" src="/src/main.ts" defer></script>
   </head>
 

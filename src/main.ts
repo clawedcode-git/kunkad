@@ -77,6 +77,19 @@ function setSoundMuted(muted: boolean): void {
   renderStrip();
 }
 
+type Theme = "system" | "light" | "dark";
+
+/** Apply and persist the appearance, and sync the native "View > Appearance"
+ *  checkmarks. "system" clears the override so the OS light/dark preference
+ *  (and live changes to it) drive the palette via the media query. */
+function setTheme(theme: Theme): void {
+  const root = document.documentElement;
+  if (theme === "system") root.removeAttribute("data-theme");
+  else root.setAttribute("data-theme", theme);
+  localStorage.setItem("kk-theme", theme);
+  void invoke("sync_theme_menu", { theme });
+}
+
 function showBanner(text: string | null): void {
   app.banner.textContent = text ?? "";
   app.banner.classList.toggle("visible", text !== null);
@@ -329,6 +342,11 @@ async function boot(): Promise<void> {
     (err) => app.notices.show(`Save failed: ${err}`),
   );
 
+  // Restore the saved appearance and sync the Appearance menu. (index.html
+  // already set data-theme pre-paint to avoid a flash; this reasserts it and
+  // ticks the right menu item.)
+  setTheme((localStorage.getItem("kk-theme") as Theme) ?? "system");
+
   // The soul loads first; a broken pack degrades to silence with a notice.
   try {
     app.engine = await FeelEngine.load("/soundpacks/olympia");
@@ -414,6 +432,15 @@ async function boot(): Promise<void> {
         break;
       case "toggle_sound":
         setSoundMuted(!(app.engine?.muted ?? false));
+        break;
+      case "theme_system":
+        setTheme("system");
+        break;
+      case "theme_light":
+        setTheme("light");
+        break;
+      case "theme_dark":
+        setTheme("dark");
         break;
     }
   });

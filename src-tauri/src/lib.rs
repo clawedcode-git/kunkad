@@ -22,6 +22,7 @@ pub fn run() {
             persistence::cmd_rename_doc,
             chrome::set_traffic_lights_visible,
             menu::sync_sound_menu,
+            menu::sync_theme_menu,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

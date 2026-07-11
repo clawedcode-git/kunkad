@@ -17,6 +17,15 @@ use tauri::{AppHandle, Emitter, Manager, Wry};
 /// boot and whenever the setting changes elsewhere.
 pub struct SoundCheck(pub CheckMenuItem<Wry>);
 
+/// The three "Appearance" radio items (System / Light / Dark), kept in managed
+/// state so the frontend — which owns the preference and its persistence — can
+/// tick exactly one on boot and whenever the choice changes.
+pub struct ThemeChecks {
+    pub system: CheckMenuItem<Wry>,
+    pub light: CheckMenuItem<Wry>,
+    pub dark: CheckMenuItem<Wry>,
+}
+
 pub fn build(app: &AppHandle) -> tauri::Result<()> {
     let file = SubmenuBuilder::new(app, "File")
         .item(&MenuItemBuilder::with_id("new", "New")
@@ -49,6 +58,25 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         .item(&PredefinedMenuItem::select_all(app, None)?)
         .build()?;
 
+    // Appearance: System / Light / Dark, checked like radio buttons. The
+    // frontend owns the actual palette + persistence and drives these marks
+    // via sync_theme_menu; System is the default until it says otherwise.
+    let theme_system = CheckMenuItemBuilder::with_id("theme_system", "System")
+        .checked(true)
+        .build(app)?;
+    let theme_light = CheckMenuItemBuilder::with_id("theme_light", "Light").build(app)?;
+    let theme_dark = CheckMenuItemBuilder::with_id("theme_dark", "Dark").build(app)?;
+    let appearance = SubmenuBuilder::new(app, "Appearance")
+        .item(&theme_system)
+        .item(&theme_light)
+        .item(&theme_dark)
+        .build()?;
+    app.manage(ThemeChecks {
+        system: theme_system,
+        light: theme_light,
+        dark: theme_dark,
+    });
+
     let view = SubmenuBuilder::new(app, "View")
         .item(&MenuItemBuilder::with_id("toggle_sidebar", "Toggle Sidebar")
             .accelerator("CmdOrCtrl+\\")
@@ -56,6 +84,8 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
         .item(&MenuItemBuilder::with_id("toggle_focus", "Focus Mode")
             .accelerator("CmdOrCtrl+D")
             .build(app)?)
+        .separator()
+        .item(&appearance)
         .build()?;
 
     // Sound: one discoverable toggle for typing sounds. Checked = audible;
@@ -103,6 +133,9 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
                 | "toggle_sidebar"
                 | "toggle_focus"
                 | "toggle_sound"
+                | "theme_system"
+                | "theme_light"
+                | "theme_dark"
         ) {
             let _ = app.emit("menu", id);
         }
@@ -117,4 +150,14 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
 #[tauri::command]
 pub fn sync_sound_menu(state: tauri::State<'_, SoundCheck>, enabled: bool) {
     let _ = state.0.set_checked(enabled);
+}
+
+/// Tick exactly one Appearance item to match the frontend's choice ("system",
+/// "light", or "dark"). Called on boot and after every change so the menu
+/// never drifts from the active palette.
+#[tauri::command]
+pub fn sync_theme_menu(state: tauri::State<'_, ThemeChecks>, theme: &str) {
+    let _ = state.system.set_checked(theme == "system");
+    let _ = state.light.set_checked(theme == "light");
+    let _ = state.dark.set_checked(theme == "dark");
 }
