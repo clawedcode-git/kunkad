@@ -50,8 +50,6 @@ Silicon), open it, and drag **KunKad** to Applications.
 > The DMG is **unsigned and unnotarized** (no Apple Developer signing set up),
 > so Gatekeeper warns on first launch. Right-click the app → **Open**, then
 > confirm — or run `xattr -dr com.apple.quarantine /Applications/KunKad.app`.
-> A clean double-click experience would require an Apple Developer ID
-> certificate + notarization wired into the build.
 
 ## ⌨️ Keyboard
 
