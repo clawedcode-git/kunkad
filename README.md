@@ -40,6 +40,19 @@
   read-only guard that never rewrites front matter, HTML, footnotes, or
   wiki-links behind your back.
 
+## ⬇️ Install
+
+Grab the latest `KunKad_x.y.z_aarch64.dmg` from the
+[**Releases**](https://github.com/clawedcode-git/kunkad/releases) page (Apple
+Silicon), open it, and drag **KunKad** to Applications.
+
+> [!NOTE]
+> The DMG is **unsigned and unnotarized** (no Apple Developer signing set up),
+> so Gatekeeper warns on first launch. Right-click the app → **Open**, then
+> confirm — or run `xattr -dr com.apple.quarantine /Applications/KunKad.app`.
+> A clean double-click experience would require an Apple Developer ID
+> certificate + notarization wired into the build.
+
 ## ⌨️ Keyboard
 
 | Shortcut | Action |
