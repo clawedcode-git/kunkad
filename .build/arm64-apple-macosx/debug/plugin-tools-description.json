@@ -1,0 +1,659 @@
+{
+  "builtTestProducts" : [
+
+  ],
+  "copyCommands" : {
+    "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad_KunKad.bundle/marked.min.js" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/WebResources/marked.min.js"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad_KunKad.bundle/marked.min.js"
+        }
+      ]
+    },
+    "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad_KunKad.bundle/preview.html" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/WebResources/preview.html"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad_KunKad.bundle/preview.html"
+        }
+      ]
+    },
+    "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad_KunKad.bundle/prism.css" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/WebResources/prism.css"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad_KunKad.bundle/prism.css"
+        }
+      ]
+    },
+    "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad_KunKad.bundle/prism.js" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/WebResources/prism.js"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad_KunKad.bundle/prism.js"
+        }
+      ]
+    }
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.KunKad-arm64-apple-macosx-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/sources",
+      "importPath" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/App.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/BacklinksManager.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/ContentView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/EPUBExporter.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/EditorView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/GraphView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/InspectorView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/NavigationHistory.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/OutlineView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/PreviewView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/PublishingView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/ReadabilityAnalyzer.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/SidebarView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/SnapshotManager.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/SoundPlayer.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/StatsHUDView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/ThemeManager.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/VimEngine.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/WritingGoalHUD.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/DerivedSources/resource_bundle_accessor.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "virtual",
+          "name" : "<KunKad-arm64-apple-macosx-debug.module-resources>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "KunKad",
+      "moduleOutputPath" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/Modules/KunKad.swiftmodule",
+      "objects" : [
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/App.swift.o",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/BacklinksManager.swift.o",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/ContentView.swift.o",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/EPUBExporter.swift.o",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/EditorView.swift.o",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/GraphView.swift.o",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/InspectorView.swift.o",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/NavigationHistory.swift.o",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/OutlineView.swift.o",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/PreviewView.swift.o",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/PublishingView.swift.o",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/ReadabilityAnalyzer.swift.o",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/SidebarView.swift.o",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/SnapshotManager.swift.o",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/SoundPlayer.swift.o",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/StatsHUDView.swift.o",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/ThemeManager.swift.o",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/VimEngine.swift.o",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/WritingGoalHUD.swift.o",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/resource_bundle_accessor.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j15",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE",
+        "-module-cache-path",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "KunKad_main",
+        "-swift-version",
+        "5",
+        "-I",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-L",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-plugin-path",
+        "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "kunkad"
+      ],
+      "outputFileMapPath" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/App.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/BacklinksManager.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/ContentView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/EPUBExporter.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/EditorView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/GraphView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/InspectorView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/NavigationHistory.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/OutlineView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/PreviewView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/PublishingView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/ReadabilityAnalyzer.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/SidebarView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/SnapshotManager.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/SoundPlayer.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/StatsHUDView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/ThemeManager.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/VimEngine.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/WritingGoalHUD.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/resource_bundle_accessor.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/Modules/KunKad.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/App.swift",
+        "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/BacklinksManager.swift",
+        "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/ContentView.swift",
+        "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/EPUBExporter.swift",
+        "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/EditorView.swift",
+        "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/GraphView.swift",
+        "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/InspectorView.swift",
+        "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/NavigationHistory.swift",
+        "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/OutlineView.swift",
+        "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/PreviewView.swift",
+        "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/PublishingView.swift",
+        "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/ReadabilityAnalyzer.swift",
+        "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/SidebarView.swift",
+        "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/SnapshotManager.swift",
+        "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/SoundPlayer.swift",
+        "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/StatsHUDView.swift",
+        "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/ThemeManager.swift",
+        "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/VimEngine.swift",
+        "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/WritingGoalHUD.swift",
+        "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/DerivedSources/resource_bundle_accessor.swift"
+      ],
+      "tempsPath" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build",
+      "wholeModuleOptimization" : false
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "KunKad" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "KunKad",
+      "-package-name",
+      "kunkad",
+      "-c",
+      "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/App.swift",
+      "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/BacklinksManager.swift",
+      "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/ContentView.swift",
+      "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/EPUBExporter.swift",
+      "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/EditorView.swift",
+      "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/GraphView.swift",
+      "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/InspectorView.swift",
+      "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/NavigationHistory.swift",
+      "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/OutlineView.swift",
+      "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/PreviewView.swift",
+      "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/PublishingView.swift",
+      "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/ReadabilityAnalyzer.swift",
+      "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/SidebarView.swift",
+      "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/SnapshotManager.swift",
+      "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/SoundPlayer.swift",
+      "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/StatsHUDView.swift",
+      "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/ThemeManager.swift",
+      "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/VimEngine.swift",
+      "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/WritingGoalHUD.swift",
+      "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/DerivedSources/resource_bundle_accessor.swift",
+      "-I",
+      "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j15",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE",
+      "-module-cache-path",
+      "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "KunKad_main",
+      "-swift-version",
+      "5",
+      "-I",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-L",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-plugin-path",
+      "/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "kunkad",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "KunKad" : [
+
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+
+  },
+  "traitConfiguration" : {
+    "default" : {
+
+    }
+  },
+  "writeCommands" : {
+    "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad-entitlement.plist" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<entitlement-plist>"
+        },
+        {
+          "kind" : "virtual",
+          "name" : "<com.apple.security.get-task-allow>"
+        }
+      ],
+      "outputFilePath" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad-entitlement.plist"
+    },
+    "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/App.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/BacklinksManager.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/ContentView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/EPUBExporter.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/EditorView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/GraphView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/InspectorView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/NavigationHistory.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/OutlineView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/PreviewView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/PublishingView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/ReadabilityAnalyzer.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/SidebarView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/SnapshotManager.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/SoundPlayer.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/StatsHUDView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/ThemeManager.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/VimEngine.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/WritingGoalHUD.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/DerivedSources/resource_bundle_accessor.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/sources"
+    },
+    "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/App.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/BacklinksManager.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/ContentView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/EPUBExporter.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/EditorView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/GraphView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/InspectorView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/NavigationHistory.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/OutlineView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/PreviewView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/PublishingView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/ReadabilityAnalyzer.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/SidebarView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/SnapshotManager.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/SoundPlayer.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/StatsHUDView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/ThemeManager.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/VimEngine.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/WritingGoalHUD.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/resource_bundle_accessor.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.product/Objects.LinkFileList"
+    },
+    "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+    }
+  }
+}

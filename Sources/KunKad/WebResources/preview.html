@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="prism.css">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #1a1a1a;
+            --link-color: #0066cc;
+            --code-bg: #f5f5f7;
+            --quote-color: #86868b;
+            --border-color: #e5e5ea;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #000000;
+                --text-color: #e5e5ea;
+                --link-color: #2997ff;
+                --code-bg: #1c1c1e;
+                --quote-color: #86868b;
+                --border-color: #3a3a3c;
+            }
+        }
+
+        body.theme-nord {
+            --bg-color: #2e3440;
+            --text-color: #eceff4;
+            --link-color: #88c0d0;
+            --code-bg: #3b4252;
+            --quote-color: #d8dee9;
+            --border-color: #4c566a;
+        }
+
+        body.theme-dracula {
+            --bg-color: #282a36;
+            --text-color: #f8f8f2;
+            --link-color: #8be9fd;
+            --code-bg: #44475a;
+            --quote-color: #6272a4;
+            --border-color: #6272a4;
+        }
+
+        body.theme-solarized-dark {
+            --bg-color: #002b36;
+            --text-color: #839496;
+            --link-color: #268bd2;
+            --code-bg: #073642;
+            --quote-color: #586e75;
+            --border-color: #073642;
+        }
+
+        body.theme-sepia {
+            --bg-color: #fbf0d9;
+            --text-color: #43382c;
+            --link-color: #b58900;
+            --code-bg: #f2e4c8;
+            --quote-color: #8f7f6b;
+            --border-color: #e0d0b0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 30px;
+            font-size: 15px;
+            -webkit-font-smoothing: antialiased;
+            word-wrap: break-word;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        #content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+            line-height: 1.25;
+            color: var(--text-color);
+        }
+
+        h1 { font-size: 2em; border-bottom: 1px solid var(--border-color); padding-bottom: 0.3em; }
+        h2 { font-size: 1.5em; border-bottom: 1px solid var(--border-color); padding-bottom: 0.3em; }
+        h3 { font-size: 1.25em; }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 1em;
+        }
+
+        a {
+            color: var(--link-color);
+            text-decoration: none;
+        }
+
+        a.internal-note-link {
+            background-color: rgba(0, 102, 204, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+            border-bottom: 1px dashed var(--link-color);
+        }
+
+        a.footnote-ref {
+            font-size: 80%;
+            vertical-align: super;
+            font-weight: bold;
+            color: var(--link-color);
+        }
+
+        .footnotes-section {
+            margin-top: 2em;
+            padding-top: 1em;
+            border-top: 1px solid var(--border-color);
+            font-size: 85%;
+            color: var(--quote-color);
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        code {
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+            background-color: var(--code-bg);
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            font-size: 85%;
+        }
+
+        pre {
+            background-color: var(--code-bg) !important;
+            padding: 16px;
+            border-radius: 8px;
+            overflow: auto;
+            border: 1px solid var(--border-color);
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+            font-size: 90%;
+            display: block;
+        }
+
+        blockquote {
+            margin: 0 0 1em 0;
+            padding: 0 1em;
+            color: var(--quote-color);
+            border-left: 4px solid var(--border-color);
+        }
+
+        ul, ol {
+            margin-top: 0;
+            margin-bottom: 1em;
+            padding-left: 2em;
+        }
+
+        li {
+            margin-bottom: 0.25em;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 1em;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--code-bg);
+            font-weight: 600;
+        }
+
+        hr {
+            height: 1px;
+            border: none;
+            background-color: var(--border-color);
+            margin: 2em 0;
+        }
+        
+        .math-block {
+            display: block;
+            text-align: center;
+            margin: 1em 0;
+            font-style: italic;
+            background-color: var(--code-bg);
+            padding: 10px;
+            border-radius: 6px;
+        }
+        
+        .math-inline {
+            font-style: italic;
+            background-color: var(--code-bg);
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div id="content"></div>
+
+    <script src="marked.min.js"></script>
+    <script src="prism.js"></script>
+    <script>
+        marked.setOptions({
+            gfm: true,
+            breaks: true,
+            headerIds: true,
+            mangle: false
+        });
+
+        function parseFootnotesAndComments(md) {
+            // Strip hidden editorial comments %% comment %%
+            let processed = md.replace(/%%(.*?)%%/gs, '');
+            
+            // Extract Footnote definitions [^1]: text
+            const footnotes = {};
+            processed = processed.replace(/^\[\^(.*?)\]:\s*(.*)$/gm, function(match, id, text) {
+                footnotes[id] = text;
+                return '';
+            });
+            
+            // Replace Footnote references [^1]
+            processed = processed.replace(/\[\^(.*?)\]/g, function(match, id) {
+                return `<a href="#fn-${id}" class="footnote-ref">[${id}]</a>`;
+            });
+            
+            // Parse [[Internal Note Title]]
+            processed = processed.replace(/\[\[(.*?)\]\]/g, function(match, title) {
+                const encoded = encodeURIComponent(title.trim());
+                return `<a href="kunkad-note://${encoded}" class="internal-note-link">📄 ${title.trim()}</a>`;
+            });
+            
+            // Parse Math block $$...$$
+            processed = processed.replace(/\$\$(.*?)\$\$/gs, function(match, math) {
+                return `<div class="math-block">∑ ${math.trim()}</div>`;
+            });
+            
+            // Parse Math inline $...$
+            processed = processed.replace(/\$(.*?)\$/g, function(match, math) {
+                return `<span class="math-inline">ƒ(${math.trim()})</span>`;
+            });
+            
+            // Append Footnotes Section at bottom if present
+            const keys = Object.keys(footnotes);
+            if (keys.length > 0) {
+                processed += '\n\n<div class="footnotes-section"><h4>Footnotes</h4><ol>';
+                keys.forEach(id => {
+                    processed += `<li id="fn-${id}">${footnotes[id]}</li>`;
+                });
+                processed += '</ol></div>';
+            }
+            
+            return processed;
+        }
+
+        function updateContent(markdownText) {
+            try {
+                const withCustomSyntax = parseFootnotesAndComments(markdownText);
+                const html = marked.parse(withCustomSyntax);
+                const contentDiv = document.getElementById('content');
+                contentDiv.innerHTML = html;
+                Prism.highlightAllUnder(contentDiv);
+            } catch (e) {
+                console.error("Error parsing markdown: ", e);
+            }
+        }
+
+        function setTheme(themeName) {
+            document.body.className = '';
+            if (themeName !== 'system') {
+                document.body.classList.add('theme-' + themeName);
+            }
+        }
+    </script>
+</body>
+</html>
