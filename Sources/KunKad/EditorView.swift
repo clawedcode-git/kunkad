@@ -185,47 +185,19 @@ struct EditorView: NSViewRepresentable {
             applyFocusStyling()
         }
         
-        // Active Line Highlight & Dimming Focus
+        // Apply theme colors & text color safely
         func applyFocusStyling() {
             guard let textView = textView else { return }
-            let textLength = textView.string.count
-            guard textLength > 0 else { return }
-            
-            textView.undoManager?.disableUndoRegistration()
-            defer {
-                textView.undoManager?.enableUndoRegistration()
-            }
-            
-            let fullRange = NSRange(location: 0, length: textLength)
             
             let activeColor: NSColor
-            let dimmedColor: NSColor
-            
             if theme == .system {
                 activeColor = NSColor.labelColor
-                dimmedColor = NSColor.labelColor.withAlphaComponent(0.35)
             } else {
                 activeColor = theme.textColor
-                dimmedColor = theme.textColor.withAlphaComponent(0.35)
             }
             
-            if !isFocusMode {
-                textView.textStorage?.addAttribute(.foregroundColor, value: activeColor, range: fullRange)
-                return
-            }
-            
-            let selectedRange = textView.selectedRange()
-            let nsString = textView.string as NSString
-            guard nsString.length > 0 else { return }
-            
-            let safeLocation = min(selectedRange.location, nsString.length)
-            let safeRange = NSRange(location: safeLocation, length: 0)
-            let activeLineRange = nsString.lineRange(for: safeRange)
-            
-            textView.textStorage?.addAttribute(.foregroundColor, value: dimmedColor, range: fullRange)
-            if activeLineRange.location + activeLineRange.length <= nsString.length {
-                textView.textStorage?.addAttribute(.foregroundColor, value: activeColor, range: activeLineRange)
-            }
+            textView.textColor = activeColor
+            textView.insertionPointColor = activeColor
         }
     }
 }
