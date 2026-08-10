@@ -1,4 +1,5 @@
 /Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/release/KunKad.build/App.swift.o
+/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/release/KunKad.build/AtomicFileManager.swift.o
 /Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/release/KunKad.build/BacklinksManager.swift.o
 /Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/release/KunKad.build/ContentView.swift.o
 /Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/release/KunKad.build/EPUBExporter.swift.o
@@ -10,11 +11,13 @@
 /Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/release/KunKad.build/PreviewView.swift.o
 /Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/release/KunKad.build/PublishingView.swift.o
 /Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/release/KunKad.build/ReadabilityAnalyzer.swift.o
+/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/release/KunKad.build/SearchReplaceBarView.swift.o
 /Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/release/KunKad.build/SidebarView.swift.o
 /Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/release/KunKad.build/SnapshotManager.swift.o
 /Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/release/KunKad.build/SoundPlayer.swift.o
 /Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/release/KunKad.build/StatsHUDView.swift.o
 /Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/release/KunKad.build/ThemeManager.swift.o
 /Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/release/KunKad.build/VimEngine.swift.o
+/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/release/KunKad.build/WorkspaceSearchView.swift.o
 /Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/release/KunKad.build/WritingGoalHUD.swift.o
 /Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/release/KunKad.build/resource_bundle_accessor.swift.o

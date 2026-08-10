@@ -28,6 +28,7 @@ struct ContentView: View {
     @State private var splitMarkdownText: String = "# Secondary Note\n\nReference notes or outline here."
     @State private var showSearchReplaceBar: Bool = false
     @State private var showWorkspaceSearch: Bool = false
+    @State private var showTypingTutor: Bool = false
     @State private var findText: String = ""
     @State private var replaceText: String = ""
     
@@ -239,6 +240,11 @@ struct ContentView: View {
                 }
                 .help("Workspace Full-Text Search (Cmd + Shift + Option + F)")
                 
+                Button(action: { showTypingTutor.toggle() }) {
+                    Image(systemName: "keyboard.badge.ellipsis")
+                }
+                .help("Open Typing Tutor Practice (Cmd + Shift + K)")
+                
                 // Theme Picker Menu
                 Menu {
                     ForEach(AppTheme.allCases) { theme in
@@ -373,6 +379,9 @@ struct ContentView: View {
         .customKeyShortcut("f", modifiers: [.command, .shift, .option]) {
             showWorkspaceSearch.toggle()
         }
+        .customKeyShortcut("k", modifiers: [.command, .shift]) {
+            showTypingTutor.toggle()
+        }
         .customKeyShortcut("w", modifiers: [.command, .shift]) {
             exportToHTML()
         }
@@ -428,6 +437,9 @@ struct ContentView: View {
                     selectedFileURL = fileURL
                 }
             )
+        }
+        .sheet(isPresented: $showTypingTutor) {
+            TypingTutorView(isPresented: $showTypingTutor)
         }
     }
     
@@ -663,6 +675,9 @@ struct ContentView: View {
             
             if selectedFileURL == nil || !files.contains(selectedFileURL!) {
                 selectedFileURL = files.first
+            }
+            if let firstFile = selectedFileURL {
+                loadFileContent(from: firstFile)
             }
         } catch {
             print("Error auto-loading default workspace folder: \(error.localizedDescription)")

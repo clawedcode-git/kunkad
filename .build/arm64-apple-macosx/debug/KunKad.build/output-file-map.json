@@ -135,6 +135,13 @@
     "swift-dependencies": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/ThemeManager.swiftdeps",
     "diagnostics": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/ThemeManager.dia"
   },
+  "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/TypingTutorView.swift": {
+    "dependencies": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/TypingTutorView.d",
+    "object": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/TypingTutorView.swift.o",
+    "swiftmodule": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/TypingTutorView~partial.swiftmodule",
+    "swift-dependencies": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/TypingTutorView.swiftdeps",
+    "diagnostics": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/TypingTutorView.dia"
+  },
   "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/VimEngine.swift": {
     "dependencies": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/VimEngine.d",
     "object": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/VimEngine.swift.o",

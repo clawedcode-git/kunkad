@@ -6,7 +6,13 @@ All notable changes, feature releases, and version tags for the **KunKad** macOS
 
 ## 🏷️ Release Map & Tags
 
-### [v1.9.0] - 2026-08-10 (Current Version)
+### [v2.0.0] - 2026-08-10 (Current Version)
+**Typing Tutor & Speed Analytics Suite**
+- **KunKad Typing Tutor (`Cmd+Shift+K`)**: Interactive typing practice modal with real-time **WPM** (Words Per Minute) calculation, character-by-character accuracy breakdown, and practice passages.
+
+---
+
+### [v1.9.0] - 2026-08-10
 **Standalone Web Exporter & Complete Suite**
 - **Standalone HTML Exporter (`Cmd+Shift+W`)**: Generates self-contained, responsive HTML webpages with typography styles.
 
