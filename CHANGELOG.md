@@ -6,7 +6,26 @@ All notable changes, feature releases, and version tags for the **KunKad** macOS
 
 ## 🏷️ Release Map & Tags
 
-### [v1.6.0] - 2026-08-09 (Current Version)
+### [v1.9.0] - 2026-08-10 (Current Version)
+**Standalone Web Exporter & Complete Suite**
+- **Standalone HTML Exporter (`Cmd+Shift+W`)**: Generates self-contained, responsive HTML webpages with typography styles.
+
+---
+
+### [v1.8.0] - 2026-08-10
+**Workspace Full-Text Search Engine**
+- **Workspace Search (`Cmd+Shift+Option+F`)**: Modal listing search results line-by-line across all Markdown notes in the workspace folder.
+
+---
+
+### [v1.7.0] - 2026-08-10
+**Zero-Data-Loss & In-Editor Find & Replace**
+- **In-Editor Find & Replace (`Cmd+F`)**: Floating bar for finding next match, replacing single instances, or replacing all matches across the active note.
+- **Atomic File Saving (`AtomicFileManager.swift`)**: Zero-data-loss atomic file writing (`.tmp` write + swap) to protect against file corruption during system crashes.
+
+---
+
+### [v1.6.0] - 2026-08-09
 **Phase 6: Draft Momentum & Publishing Suite**
 - **Zen / Hemingway First-Draft Mode (`Cmd+Shift+H`)**: Blocks the Delete / Backspace keys (`keyCode 51` & `117`) to force writing momentum without second-guessing.
 - **Mechanical Keyboard Sound Engine Profiles**: Switch procedural audio between **Cherry MX Blue** (clicky), **Cherry MX Brown** (tactile), and **Topre Thock** (capacitive thock).

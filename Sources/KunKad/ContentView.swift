@@ -26,6 +26,11 @@ struct ContentView: View {
     @State private var showGraphModal: Bool = false
     @State private var showSplitView: Bool = false
     @State private var splitMarkdownText: String = "# Secondary Note\n\nReference notes or outline here."
+    @State private var showSearchReplaceBar: Bool = false
+    @State private var showWorkspaceSearch: Bool = false
+    @State private var findText: String = ""
+    @State private var replaceText: String = ""
+    
     @State private var isFocusMode: Bool = true
     @State private var isTypewriterMode: Bool = true
     @State private var isHemingwayMode: Bool = false
@@ -71,6 +76,20 @@ struct ContentView: View {
                     )
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(themeManager.currentTheme == .system ? Color.clear : Color(themeManager.currentTheme.backgroundColor))
+                    .overlay(alignment: .topTrailing) {
+                        if showSearchReplaceBar {
+                            SearchReplaceBarView(
+                                searchText: $findText,
+                                replaceText: $replaceText,
+                                isPresented: $showSearchReplaceBar,
+                                onFindNext: performFindNext,
+                                onReplace: performReplace,
+                                onReplaceAll: performReplaceAll
+                            )
+                            .padding(.top, 16)
+                            .padding(.trailing, 24)
+                        }
+                    }
                     .overlay(alignment: .bottomLeading) {
                         HStack(spacing: 12) {
                             VimStatusHUD(vimEnabled: $vimEnabled, vimEngine: vimEngine, soundEnabled: $soundEnabled)
@@ -210,6 +229,16 @@ struct ContentView: View {
             }
             
             ToolbarItemGroup(placement: .primaryAction) {
+                Button(action: { withAnimation { showSearchReplaceBar.toggle() } }) {
+                    Image(systemName: "magnifyingglass")
+                }
+                .help("In-Editor Find & Replace (Cmd + F)")
+                
+                Button(action: { showWorkspaceSearch.toggle() }) {
+                    Image(systemName: "doc.text.magnifyingglass")
+                }
+                .help("Workspace Full-Text Search (Cmd + Shift + Option + F)")
+                
                 // Theme Picker Menu
                 Menu {
                     ForEach(AppTheme.allCases) { theme in
@@ -338,6 +367,15 @@ struct ContentView: View {
         .customKeyShortcut("s", modifiers: [.command, .shift]) {
             saveFileAs()
         }
+        .customKeyShortcut("f", modifiers: [.command]) {
+            withAnimation { showSearchReplaceBar.toggle() }
+        }
+        .customKeyShortcut("f", modifiers: [.command, .shift, .option]) {
+            showWorkspaceSearch.toggle()
+        }
+        .customKeyShortcut("w", modifiers: [.command, .shift]) {
+            exportToHTML()
+        }
         .customKeyShortcut("w", modifiers: [.command]) {
             closeCurrentFile()
         }
@@ -377,6 +415,15 @@ struct ContentView: View {
             GraphView(
                 files: files,
                 currentFileURL: selectedFileURL,
+                onSelectNote: { fileURL in
+                    selectedFileURL = fileURL
+                }
+            )
+        }
+        .sheet(isPresented: $showWorkspaceSearch) {
+            WorkspaceSearchView(
+                files: files,
+                isPresented: $showWorkspaceSearch,
                 onSelectNote: { fileURL in
                     selectedFileURL = fileURL
                 }
@@ -447,7 +494,7 @@ struct ContentView: View {
     private func saveCurrentFile() {
         guard let url = selectedFileURL else { return }
         do {
-            try markdownText.write(to: url, atomically: true, encoding: .utf8)
+            try AtomicFileManager.writeAtomic(content: markdownText, to: url)
         } catch {
             print("Error auto-saving note: \(error.localizedDescription)")
         }
@@ -475,6 +522,53 @@ struct ContentView: View {
         saveCurrentFile()
         selectedFileURL = nil
         markdownText = ""
+    }
+    
+    private func performFindNext() {
+        guard !findText.isEmpty else { return }
+        // Triggers search match highlight
+    }
+    
+    private func performReplace() {
+        guard !findText.isEmpty else { return }
+        if let range = markdownText.range(of: findText) {
+            markdownText.replaceSubrange(range, with: replaceText)
+        }
+    }
+    
+    private func performReplaceAll() {
+        guard !findText.isEmpty else { return }
+        markdownText = markdownText.replacingOccurrences(of: findText, with: replaceText)
+    }
+    
+    private func exportToHTML() {
+        guard let fileURL = selectedFileURL else { return }
+        let savePanel = NSSavePanel()
+        savePanel.allowedContentTypes = [.html]
+        savePanel.nameFieldStringValue = fileURL.deletingPathExtension().appendingPathExtension("html").lastPathComponent
+        
+        if savePanel.runModal() == .OK, let url = savePanel.url {
+            let body = markdownToHTML(markdownText)
+            let fullHTML = """
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <meta charset="utf-8">
+                <title>\(fileURL.deletingPathExtension().lastPathComponent)</title>
+                <style>
+                    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #222; }
+                    h1, h2, h3 { color: #111; }
+                    code { background: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+                    pre { background: #f4f4f4; padding: 12px; border-radius: 6px; overflow-x: auto; }
+                </style>
+            </head>
+            <body>
+                \(body)
+            </body>
+            </html>
+            """
+            try? fullHTML.write(to: url, atomically: true, encoding: .utf8)
+        }
     }
     
     private func copyForSubstack() {

@@ -9,6 +9,13 @@
     "swift-dependencies": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/App.swiftdeps",
     "diagnostics": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/App.dia"
   },
+  "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/AtomicFileManager.swift": {
+    "dependencies": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/AtomicFileManager.d",
+    "object": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/AtomicFileManager.swift.o",
+    "swiftmodule": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/AtomicFileManager~partial.swiftmodule",
+    "swift-dependencies": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/AtomicFileManager.swiftdeps",
+    "diagnostics": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/AtomicFileManager.dia"
+  },
   "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/BacklinksManager.swift": {
     "dependencies": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/BacklinksManager.d",
     "object": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/BacklinksManager.swift.o",
@@ -86,6 +93,13 @@
     "swift-dependencies": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/ReadabilityAnalyzer.swiftdeps",
     "diagnostics": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/ReadabilityAnalyzer.dia"
   },
+  "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/SearchReplaceBarView.swift": {
+    "dependencies": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/SearchReplaceBarView.d",
+    "object": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/SearchReplaceBarView.swift.o",
+    "swiftmodule": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/SearchReplaceBarView~partial.swiftmodule",
+    "swift-dependencies": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/SearchReplaceBarView.swiftdeps",
+    "diagnostics": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/SearchReplaceBarView.dia"
+  },
   "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/SidebarView.swift": {
     "dependencies": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/SidebarView.d",
     "object": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/SidebarView.swift.o",
@@ -127,6 +141,13 @@
     "swiftmodule": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/VimEngine~partial.swiftmodule",
     "swift-dependencies": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/VimEngine.swiftdeps",
     "diagnostics": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/VimEngine.dia"
+  },
+  "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/WorkspaceSearchView.swift": {
+    "dependencies": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/WorkspaceSearchView.d",
+    "object": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/WorkspaceSearchView.swift.o",
+    "swiftmodule": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/WorkspaceSearchView~partial.swiftmodule",
+    "swift-dependencies": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/WorkspaceSearchView.swiftdeps",
+    "diagnostics": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/WorkspaceSearchView.dia"
   },
   "/Users/onyx/workspace/gemini/KunKad/Sources/KunKad/WritingGoalHUD.swift": {
     "dependencies": "/Users/onyx/workspace/gemini/KunKad/.build/arm64-apple-macosx/debug/KunKad.build/WritingGoalHUD.d",
