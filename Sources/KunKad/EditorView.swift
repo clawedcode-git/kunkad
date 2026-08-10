@@ -4,10 +4,8 @@ import AppKit
 struct EditorView: NSViewRepresentable {
     @Binding var text: String
     @Binding var targetLine: Int?
-    @ObservedObject var vimEngine: VimEngine
     var isFocusMode: Bool
     var soundEnabled: Bool
-    var vimEnabled: Bool
     var isTypewriterMode: Bool = true
     var isHemingwayMode: Bool = false
     var fileURL: URL?
@@ -25,7 +23,7 @@ struct EditorView: NSViewRepresentable {
         
         let contentSize = scrollView.contentSize
         
-        let textView = VimTextView(frame: NSRect(x: 0, y: 0, width: contentSize.width, height: contentSize.height))
+        let textView = StandardTextView(frame: NSRect(x: 0, y: 0, width: contentSize.width, height: contentSize.height))
         textView.autoresizingMask = [.width]
         textView.isVerticallyResizable = true
         textView.isHorizontallyResizable = false
@@ -44,10 +42,7 @@ struct EditorView: NSViewRepresentable {
         // Set padding
         textView.textContainerInset = NSSize(width: 40, height: 40)
         
-        // Setup Vim engine connection
-        textView.vimEngine = vimEngine
         textView.soundEnabled = soundEnabled
-        textView.vimEnabled = vimEnabled
         
         textView.delegate = context.coordinator
         scrollView.documentView = textView
@@ -68,12 +63,9 @@ struct EditorView: NSViewRepresentable {
     }
     
     func updateNSView(_ nsView: NSScrollView, context: Context) {
-        guard let textView = nsView.documentView as? VimTextView else { return }
+        guard let textView = nsView.documentView as? StandardTextView else { return }
         
-        // Update Vim and Sound toggles
-        textView.vimEngine = vimEngine
         textView.soundEnabled = soundEnabled
-        textView.vimEnabled = vimEnabled
         textView.isHemingwayMode = isHemingwayMode
         textView.isEditable = true
         textView.isSelectable = true
@@ -115,7 +107,7 @@ struct EditorView: NSViewRepresentable {
     
     class Coordinator: NSObject, NSTextViewDelegate {
         var parent: EditorView
-        var textView: VimTextView?
+        var textView: StandardTextView?
         var scrollView: NSScrollView?
         var isFocusMode: Bool = true
         var isTypewriterMode: Bool = true
@@ -224,19 +216,23 @@ struct EditorView: NSViewRepresentable {
             
             let selectedRange = textView.selectedRange()
             let nsString = textView.string as NSString
-            let activeLineRange = nsString.lineRange(for: selectedRange)
+            guard nsString.length > 0 else { return }
+            
+            let safeLocation = min(selectedRange.location, nsString.length)
+            let safeRange = NSRange(location: safeLocation, length: 0)
+            let activeLineRange = nsString.lineRange(for: safeRange)
             
             textView.textStorage?.addAttribute(.foregroundColor, value: dimmedColor, range: fullRange)
-            textView.textStorage?.addAttribute(.foregroundColor, value: activeColor, range: activeLineRange)
+            if activeLineRange.location + activeLineRange.length <= nsString.length {
+                textView.textStorage?.addAttribute(.foregroundColor, value: activeColor, range: activeLineRange)
+            }
         }
     }
 }
 
 // Custom NSTextView to intercept keyboard inputs
-class VimTextView: NSTextView {
-    var vimEngine: VimEngine?
+class StandardTextView: NSTextView {
     var soundEnabled: Bool = true
-    var vimEnabled: Bool = false
     var isHemingwayMode: Bool = false
     
     override var acceptsFirstResponder: Bool {
@@ -304,38 +300,7 @@ class VimTextView: NSTextView {
             }
         }
         
-        // Pass to VimEngine first (only if Vim is enabled)
-        if vimEnabled {
-            if let engine = vimEngine, engine.handle(event: event, textView: self) {
-                return
-            }
-        }
-        
         super.keyDown(with: event)
-    }
-    
-    // Draw subtle indicator behind active line (optional, but dimming text looks even cleaner)
-    override func drawBackground(in rect: NSRect) {
-        super.drawBackground(in: rect)
-        
-        // If we are in focus mode and Vim is active, we can draw a very subtle background for the active line
-        guard vimEnabled, let vimEngine = vimEngine, vimEngine.mode == .normal else { return }
-        
-        // Draw normal cursor block if in Vim normal mode
-        let selectedRange = self.selectedRange()
-        if selectedRange.length == 0 {
-            // Drawing block cursor in Normal mode
-            guard let layoutManager = self.layoutManager,
-                  let textContainer = self.textContainer else { return }
-            
-            let rect = layoutManager.boundingRect(forGlyphRange: selectedRange, in: textContainer)
-            if rect.width > 0 {
-                let cursorRect = NSRect(x: rect.origin.x, y: rect.origin.y, width: 8, height: rect.height)
-                NSColor.textColor.withAlphaComponent(0.4).set()
-                let path = NSBezierPath(rect: cursorRect)
-                path.fill()
-            }
-        }
     }
 }
 

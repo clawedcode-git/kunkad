@@ -2,7 +2,6 @@ import SwiftUI
 import AppKit
 
 struct ContentView: View {
-    @StateObject private var vimEngine = VimEngine()
     @StateObject private var pdfExportTrigger = PDFExportTrigger()
     @StateObject private var navHistory = NavigationHistory()
     @StateObject private var themeManager = ThemeManager()
@@ -36,7 +35,6 @@ struct ContentView: View {
     @State private var isTypewriterMode: Bool = true
     @State private var isHemingwayMode: Bool = false
     @State private var soundEnabled: Bool = true
-    @State private var vimEnabled: Bool = false
     
     var body: some View {
         HSplitView {
@@ -66,10 +64,8 @@ struct ContentView: View {
                     EditorView(
                         text: $markdownText,
                         targetLine: $targetLine,
-                        vimEngine: vimEngine,
                         isFocusMode: isFocusMode,
                         soundEnabled: soundEnabled,
-                        vimEnabled: vimEnabled,
                         isTypewriterMode: isTypewriterMode,
                         isHemingwayMode: isHemingwayMode,
                         fileURL: selectedFileURL,
@@ -92,12 +88,9 @@ struct ContentView: View {
                         }
                     }
                     .overlay(alignment: .bottomLeading) {
-                        HStack(spacing: 12) {
-                            VimStatusHUD(vimEnabled: $vimEnabled, vimEngine: vimEngine, soundEnabled: $soundEnabled)
-                            WritingGoalHUD(wordCount: wordCount, targetGoal: $targetGoal)
-                        }
-                        .padding(.leading, 24)
-                        .padding(.bottom, 20)
+                        WritingGoalHUD(wordCount: wordCount, targetGoal: $targetGoal)
+                            .padding(.leading, 24)
+                            .padding(.bottom, 20)
                     }
                     .overlay(alignment: .bottomTrailing) {
                         StatsHUDView(text: markdownText)
@@ -130,10 +123,8 @@ struct ContentView: View {
                 EditorView(
                     text: $splitMarkdownText,
                     targetLine: .constant(nil),
-                    vimEngine: vimEngine,
                     isFocusMode: false,
                     soundEnabled: soundEnabled,
-                    vimEnabled: false,
                     isTypewriterMode: false,
                     isHemingwayMode: false,
                     fileURL: nil,
@@ -272,7 +263,6 @@ struct ContentView: View {
                 }
                 .help("Toggle Focus Mode Active Line Highlight (Cmd + Shift + F)")
                 
-                // Sound Profile Picker Menu
                 Menu {
                     ForEach(SwitchProfile.allCases) { profile in
                         Button(action: { SoundPlayer.shared.setProfile(profile) }) {
@@ -288,11 +278,6 @@ struct ContentView: View {
                     Image(systemName: soundEnabled ? "speaker.wave.2.fill" : "speaker.slash.fill")
                 }
                 .help("Keyboard Audio Switches (Cherry MX Blue, Brown, Topre)")
-                
-                Button(action: { vimEnabled.toggle() }) {
-                    Image(systemName: vimEnabled ? "keyboard.fill" : "keyboard")
-                }
-                .help("Toggle Vim Modal Keybindings (Cmd + Option + V)")
                 
                 Button(action: copyForSubstack) {
                     Image(systemName: "doc.on.clipboard")
@@ -351,9 +336,6 @@ struct ContentView: View {
         }
         .customKeyShortcut("s", modifiers: [.command, .shift]) {
             soundEnabled.toggle()
-        }
-        .customKeyShortcut("v", modifiers: [.command, .option]) {
-            vimEnabled.toggle()
         }
         .customKeyShortcut("c", modifiers: [.command, .shift]) {
             copyForSubstack()
@@ -452,7 +434,6 @@ struct ContentView: View {
         do {
             let content = try String(contentsOf: url, encoding: .utf8)
             markdownText = content.replacingOccurrences(of: "\r\n", with: "\n")
-            vimEngine.reset()
         } catch {
             print("Error loading note content: \(error.localizedDescription)")
         }
@@ -685,38 +666,7 @@ struct ContentView: View {
     }
 }
 
-struct VimStatusHUD: View {
-    @Binding var vimEnabled: Bool
-    @ObservedObject var vimEngine: VimEngine
-    @Binding var soundEnabled: Bool
-    
-    var body: some View {
-        Button(action: { vimEnabled.toggle() }) {
-            HStack(spacing: 8) {
-                Text(vimEnabled ? vimEngine.statusString : "-- STANDARD --")
-                    .font(.system(size: 11, weight: .bold, design: .monospaced))
-                    .foregroundColor(vimEnabled ? (vimEngine.mode == .normal ? .accentColor : .primary) : .secondary)
-                
-                Image(systemName: vimEnabled ? "keyboard.fill" : "keyboard")
-                    .font(.system(size: 10))
-                    .foregroundColor(vimEnabled ? .primary : .secondary)
-            }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .background(
-                RoundedRectangle(cornerRadius: 6)
-                    .fill(Material.thin)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 6)
-                            .stroke(Color.secondary.opacity(0.15), lineWidth: 0.5)
-                    )
-            )
-            .shadow(color: Color.black.opacity(0.08), radius: 3, x: 0, y: 1)
-        }
-        .buttonStyle(.plain)
-        .help("Toggle Vim Keybindings (Cmd+Option+V)")
-    }
-}
+
 
 extension View {
     func customKeyShortcut(_ key: Character, modifiers: EventModifiers, action: @escaping () -> Void) -> some View {
