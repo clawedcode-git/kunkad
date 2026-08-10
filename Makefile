@@ -49,7 +49,7 @@ bundle:
 	@echo '    <key>CFBundlePackageType</key>' >> build/KunKad.app/Contents/Info.plist
 	@echo '    <string>APPL</string>' >> build/KunKad.app/Contents/Info.plist
 	@echo '    <key>CFBundleShortVersionString</key>' >> build/KunKad.app/Contents/Info.plist
-	@echo '    <string>1.0</string>' >> build/KunKad.app/Contents/Info.plist
+	@echo '    <string>1.6.0</string>' >> build/KunKad.app/Contents/Info.plist
 	@echo '    <key>LSMinimumSystemVersion</key>' >> build/KunKad.app/Contents/Info.plist
 	@echo '    <string>14.0</string>' >> build/KunKad.app/Contents/Info.plist
 	@echo '    <key>NSHighResolutionCapable</key>' >> build/KunKad.app/Contents/Info.plist
